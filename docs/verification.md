@@ -3126,3 +3126,21 @@ dry-run 후 KR 부재 2개(Relax Melodies P·Fine° Rise)를 보관하고 신규
 - 확인: lint 통과(오류 0, 경고 6, 모두 `.data/`), typecheck 통과, 단위 테스트 139개 통과, E2E 59개 통과, build 통과(기존 Turbopack 경고 4개). 첫 typecheck/build는 이전 dev 서버가 생성한 gitignore 대상 타입 캐시(`.next/dev`, `.next-test-3365`)가 옛 `[locale]/page` 경로를 참조해 실패했고, 이 캐시만 지운 뒤 다시 실행해 통과했다.
 - 배포: `a7cc92b` 푸시 후 Vercel Git 자동 운영 배포 `8j5Hw2YdadE9iSZ6YiHQft7Wg1Vg`가 성공했다. 운영에서 보관된 앱 2개(`app-1255141711`, `app-331529422`), 없는 앱(ko/en), `/ko/foo`, `/ko/reports/2099-01-01`이 일반 브라우저와 Googlebot User-Agent 모두에서 404를 반환했다. 홈(ko/en), `/ko?status=partial`, updates, methodology, reports 목록·2026-11-23 보고서, sitemap에서 고른 앱 상세 7개는 200을 유지했고, sitemap URL 수는 916개로 그대로다.
 - 참고: 홈 이외 페이지로 이동할 때는 홈 모양의 스켈레톤 대신 이전 화면이 응답이 올 때까지 유지된다.
+
+## 부분 대응 5개 영어 요약 승인 — 2026-11-27
+
+사용자 요청으로 11-23 부분 대응 기존 5개(네이버지도 311867728, CNN 331786748, 리디 338813698, 페이북 369125087,
+그해오늘 6806797738)의 영어 요약 `needs-review`를 정리했다. 한국어 원문 요약은 이미 `current`였고, 영어 페이지는
+번역 미검토 때문에 한국어 원문을 대신 보여 주고 있었다.
+
+- 검토: 각 영어 요약을 현재 한국어 원문과 대조했다. Duo 언급은 있으나 어떤 화면·기능이 바뀌었는지 밝히지 않았다는
+  범위와 단서가 5개 모두 일치해 문구는 바꾸지 않았다(AI 보조 대조, 기기 테스트·실명 검토 없음). 결정은
+  `.data/summary-fix-2026-11-27/reviewed-translations.json`에 남겼다.
+- 반영 방식: `publish_app`은 검토 시각과 지원 변경 시각을 현재로 바꾸고 공개 변경 기록을 추가하므로 쓰지 않았다.
+  이름 변경과 같은 방식으로 `app_translations.state`(en), `directory_entries.snapshot.translations.en.state`,
+  `apps.revision/updated_at`만 바꿨다. 11-27 최신화 해시 체인에서 시작했고, 허용한 필드 밖 변경과 다른 표 변경이
+  없음을 단언했다.
+- 결과: dry-run 승인 5 → 반영 5 → 재실행 0(건너뜀 5). `reviewed_at`·`support_changed_at` 보존, 익명 역할에서 5개
+  모두 `current`, 공개 항목의 남은 `needs-review` 번역 0개.
+- 운영 확인: 5개 앱의 `/en` 상세는 영어 요약(`lang="en"`), `/ko` 상세는 한국어 요약(`lang="ko"`)을 보여 준다.
+- 코드 변경과 배포는 없다(데이터만 변경).
