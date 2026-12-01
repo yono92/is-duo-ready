@@ -72,7 +72,6 @@
 
 Chromium 자동 검증과 로컬 화면 확인이며 Safari/Firefox·실기기는 별도 미검증이다. 기존 React의 언어 전환 script 경고 및 Three.Clock 폐기 경고가 개발 로그에 남는다. 외부 배포는 하지 않았다.
 
-
 ## 2026-10-29 — Astryx Neutral 전체 UI 전환 (T039–T041)
 
 사용자의 “입력필드까지 전부 Astryx 기반” 후속 지시를 반영했다. 공개/관리자 검색·로그인·앱 편집·번역·근거·제보·검토·수집·CSV 가져오기의 보이는 입력은 실제 TextInput/TextArea/Selector/CheckboxInput/DateInput/FileInput이다. 기존 Field 안의 raw input, native select/textarea/checkbox, 커스텀 테마 스위치와 컨트롤 CSS를 제거했다. 숨겨진 서버 액션 데이터와 봇 방지 input만 네이티브로 남긴다.
@@ -184,7 +183,6 @@ Chromium 기준이며 Safari/Firefox 및 실기기는 미검증이다. 개발 �
 
 스크린샷과 실패 시 trace는 로컬 `test-results/`에 생성되며 커밋 대상에서 제외한다.
 재현 방법은 README.md 및 specs/001-design-app-directory/quickstart.md에 있다.
-
 
 ## 추가 검증 — Apple 참고 디자인 및 compact UI (2026-10-29)
 
@@ -608,7 +606,6 @@ User explicitly requested a public GitHub repository. Original code uses MIT; th
 
 성능/실패 경계: 동적 클라이언트 번들, DPR 최대 2, demand 렌더링, 정지 후 프레임 중단, reduced motion 즉시 반영, 로딩/실패 시 이미지 대체. 외부 모델/HDR CDN 요청이 없고 생성 텍스처는 저장소에서 제공한다. 기존 개발 자산 게이트를 유지했으며 배포·외부 프로젝트 생성·데이터 변경은 수행하지 않았다. 기존 병행 작업은 보존했다.
 
-
 ## 2026-10-29 — 관리자 출처 수집 TanStack Query 도입
 
 범위: `@tanstack/react-query` 5.105.0 고정, 출처 수집 화면 인스턴스별 QueryClient,
@@ -879,7 +876,6 @@ Latest owner instruction supersedes the badge-only initial gate: publish the 22 
 - Final apply succeeded: published128, supported22, unknown106, categories missing0, evidence remains22, admin allow-list remains0, audit/history128 each. `release:check` passed with all missing counters0 and all128 icon files valid.
 - Vercel default Turbopack build and promotion succeeded: `dpl_3tofw434PXJHr5pQxXc8aFMMqafQ`. Fixed snapshot digest `b0fc24cd34b4e762f31cf251a8cccbfa7848c4fb46bfcfc0f74819c1a3b1898b` (231 files). Existing dynamic filesystem tracing warnings remain nonfatal.
 - Live browser confirmed128 apps and status filter106. Nine live HTTP assertions passed: supported22, unknown106, en128, social-networking5, VLLO official quote/detail, KakaoTalk qualified unknown/detail, real icon200 image/jpeg, anonymous admin API401, development-only image404. Local fixture browser suite remains distinct from these actual production content checks.
-
 
 ## 2026-10-29 — 공유 미리보기·SEO 설정
 
@@ -1905,7 +1901,6 @@ spec/plan/tasks and this verification entry; pending changes are preserved separ
 No database/schema or dependency changes and no direct deployment were performed.
 Chromium was checked; Safari, Firefox and physical devices were not exercised.
 
-
 ## 001 — 기기 커버 화면 좌우 정정 (2026-11-02, Asia/Seoul)
 
 사용자가 지적한 닫힌 기기의 좌우 배치를 Apple 공식 이미지
@@ -1934,7 +1929,6 @@ output/playwright/duo-cover-hinge-left.png에 페이지 맥락을 포함해 저�
 재실행에서 생성한 test-results/device-ko-back.png의 카메라 왼쪽·커버 오른쪽 배치와
 펼친 내부 화면·접힌 화면도 직접 확인했다. Chromium/IAB 검증이며 물리 기기 검증은 없다.
 공유 작업 폴더의 다른 진행 중 변경은 보존했다. 커밋·푸시·배포는 수행하지 않았다.
-
 
 ## 발표일 기능·DB 컬럼 제거 — 2026-11-02
 
@@ -2038,7 +2032,6 @@ The DB tests used their isolated test database. Detailed source links and counts
 docs/data-refresh-2026-11-02.md; private inputs, scripts, results, quality/HTTP evidence
 and the replay hashes are under .data/refresh-2026-11-02/ and docs/data/.
 
-
 ## 메인 무료·유료 인기순 — 2026-11-02
 
 기본 정렬을 KR 전체 무료 인기순으로 바꾸고 기존 Astryx 메뉴에 유료 인기순을 추가했다.
@@ -2112,7 +2105,6 @@ DB 조회는 페이지 분할 전에 정렬하며 격리 fixture 조회도 같�
 갱신 문서/데이터는 별도로 보존한다. 새 마이그레이션·운영 DB 쓰기·수동 배포는 없다.
 운영 순위 테이블/관측 연결은 기존처럼 별도 릴리스 작업이다. 실기기/Safari/Firefox는 미검증.
 
-
 ## Production administrator setup — 2026-11-02
 
 The owner explicitly requested a permanent administrator and supplied the account email.
@@ -2144,7 +2136,6 @@ an already installed Chromium executable. During section navigation the browser 
 icons are available is made. Production save/import/publication mutations were not exercised;
 T011 retains that broader write-flow gate. No application code changed, so lint, typecheck, unit,
 local E2E and build suites were not rerun for this operational account setup.
-
 
 ## 자동 광고 전용 코드 준비 — 2026-11-02
 
@@ -2181,7 +2172,6 @@ React 검토: 새 클라이언트 effect·상태·외부 의존성을 추가하�
 운영 환경 값, DB, 배포는 변경하지 않았다. 검증 로그는
 `/tmp/duoready-auto-ads-{lint,lint-final,typecheck,unit,e2e,e2e-retry,fixture-e2e,build,build-retry,webpack-build}.log`.
 
-
 ## 008 Auto ads launch preparation - 2026-11-02
 
 Owner-authorized production setup continues the prior auto-only code preparation.
@@ -2192,7 +2182,6 @@ timeout; that unchanged test passed on an isolated one-worker rerun. New ko/en
 privacy and fixture ad-traffic checks passed. Default Turbopack hit the existing
 port EPERM; Webpack production build passed. Production activation is still pending
 at this checkpoint and is not represented as approved or serving ads.
-
 
 ## 008 Auto ads production activation - 2026-11-02
 
@@ -2220,7 +2209,6 @@ separate facts. Refusal/revocation and actual creative delivery remain unverifie
 Console warnings about Three.Clock and Google's unsupported data-nscript attribute
 were observed; SDK and subsequent request-frame execution did occur. Full release
 IDs, limits and rollback are in [launch record](adsense-launch-2026-11-02.md).
-
 
 ## 008 AdSense crawl and consent diagnosis - 2026-11-02
 
@@ -2340,7 +2328,6 @@ Playwright CLI로 운영 ko 화면에서 국내 주요 앱 78개(지원 13), 지
 포트 EPERM 뒤 권한 조정 실행에서 단일 워커 3개 모두 통과(19.7초)했다. 변경 테스트의
 ESLint와 diff whitespace 검사도 통과했다. 새 원격 전체 결과는 후속 CI에서 확인한다.
 
-
 ## 2026-11-04 — 운영 데이터 전수조사
 
 오늘 요청은 조사로 처리했다. 운영 1,290개 전부의 새 KR API·제품 본문과 공식 차트 46개,
@@ -2374,7 +2361,6 @@ DB 격리 테스트는 이번 읽기 전용 조사에서 재실행하지 않았�
 커밋·푸시 변경은 없다. 상세 범위·원본 경로·후속 우선순위는
 [전수조사 기록](data-audit-2026-11-04.md), 비공개 실행/행렬/해시 증빙은
 `.data/fullscan-2026-11-04/`에 보존한다.
-
 
 ## 2026-11-04 — 승인한 추가 지원 10개 운영 반영
 
@@ -2421,118 +2407,6 @@ DB 격리 테스트는 이번 읽기 전용 조사에서 재실행하지 않았�
 - `npm run build` Turbopack 로컬 프로세스·포트 EPERM으로 실패.
   `npm run build -- --webpack` 통과.
 - `git diff --check` 통과.
-
-## 2026-11-09 — 지원·현재 버전 운영 갱신
-
-운영 백업과 직전 한국 API 399개 확인 후 하나의 DB 트랜잭션으로 지원 29개와 별도
-버전 갱신 370개를 처리했다. 지원 정정과 겹치는 기존 앱 11개를 포함해 현재 버전 변경은
-381개다. dry-run과 실제 반영 모두 신규 17개, 지원 29개, 별도 버전 370개로 일치했다.
-재실행 변경 0건, 콘텐츠 16개 테이블 해시 일치를 확인했다.
-
-독립 읽기 검사에서 현재 버전·원문·지원 버전·한영 요약과 비공개 행/아이콘/이력 차단을 대조했다.
-운영 공개 집계는 1,305개, 공식 지원 245개, 예정 0개, 근거 미확인 1,060개다.
-운영 한영 집계·상세 HTML 66개, 지원 앱 아이콘 29개 SHA-256, Paprika 이전 이름 검색을 확인했다.
-정합성 25규칙 오류 0건과 의료 분류 5개·과거/설명 인용 108개 경고를 기록했다.
-정합성 보고서는 `.data/quality/audit-1794182152379.json`이다.
-
-배치 코드 ESLint와 `git diff --check`를 통과했다. 제품 코드 검증은 같은 날 앞선
-lint·typecheck·단위 100개·Chromium E2E 37개·Webpack 빌드 실행을 참조한다.
-[운영 갱신 상세](data-update-2026-11-09.md)
-
-## 운영 데이터 전체 최신화 — 2026-11-12
-
-사용자 요청으로 기존 등록 1,315개와 신규 후보 172개를 공식 한국 App Store 자료로 재검토했다.
-기존 API/제품 페이지는 각각 1,309개 정상·6개 notFound/404, 신규는 각각 172개 정상이며
-버전 기록은 27,154건이다. 수집기의 종료 코드 1은 확인된 부재 6개 때문이며 네트워크 실패를
-성공이나 부재로 바꾼 기록이 아니다. 기존 지원 245개는 241개 저장 인용과 4개 현재 설명으로
-재확인했다. 잠글시간의 일시적 API/페이지 버전 차이는 개별 API 재조회로 해소했다.
-
-운영 백업과 각 단계의 콘텐츠 16개 테이블 해시 검사, serializable 트랜잭션·advisory lock,
-dry-run 후 다음을 적용했다. 각 입력 재실행에서 같은 작업의 추가 변경은 0개였다.
-
-- 신규 172개: 지원 10개·근거 미확인 160개 공개, 의료 분류 2개 초안.
-- 기존 공개 앱 1,304개의 수집 정보와 현재 버전 335개 갱신; 일반 지원 판정·검토일·이력 보존.
-- 기존 7개 지원 정정과 해당 원문·지원 버전·한영 요약, 신규 포함 아이콘 179개 저장.
-- 정상 KR notFound를 반복 확인한 Ship Finder 1개 보관; 근거·이력 보존.
-- 같은 App Store ID의 Brim → Sidefill 명칭 및 이전 이름 검색 별칭; 상세 주소·지원 정보 보존.
-
-독립 DB 검사(`.data/refresh-2026-11-12/verify.mts`)는 한국 시간 16:47에 통과했다.
-등록 1,487개·공개 1,474개, 공식 지원 262개·근거 미확인 1,212개, 초안 7개·보관 6개다.
-공개 앱 1,474개 모두 현재 API 메타데이터와 일치하고 1,424개는 페이지 버전도 일치했다.
-정상 페이지에 버전 기록이 없는 기존 39개·신규 11개는 API 버전과 페이지 신원으로 확인했다.
-신규 172개의 차트 발견 출처, 이전 근거·일반 검토일·이력 보존, 최종 16개 테이블 해시를 확인했다.
-익명 역할에서 비공개 13개의 공개 행·아이콘·이력 조회는 각각 0개였다.
-정합성 25규칙 오류 0개, 의료 분류 경고 7개·최신 노트 밖 인용 경고 125개를 기록했다.
-
-운영 HTTP 검사(`live-check.mts`)는 16:49에 통과했다. 한영 전체 집계 2개, 지원 대상 17개의
-한영 상세 34개, 버전 표본 한영 6개, Brim/Sidefill 한영 검색 4개, 보관 상세 2개로 HTML 48개다.
-신규 공개 170개·기존 지원 정정 7개의 아이콘 SHA-256 177개가 DB와 일치했고 보관 아이콘은 404였다.
-최초 검사는 보관 상세에 HTTP 404를 고정 기대해 실패했다. 설치된 Next.js 문서의 스트리밍
-not-found 계약을 확인한 뒤 실제 HTTP 200·not-found 표식·noindex·앱 내용 부재를 대조해 통과했다.
-제품 코드는 변경하지 않았다. 최초 실패와 정정 후 성공 로그를 모두 보존했다.
-
-제품 코드 검사와 이번 배치 검사는 다음과 같다.
-
-- `npm run lint`: 통과, 기존 `.data` 스크립트 경고 3개.
-- `npm run typecheck`: 통과.
-- `npm test`: 20개 파일·100개 테스트 통과.
-- `npm run test:e2e`: 초기 sandbox localhost listen EPERM으로 시작 실패, 권한 조정 후 Chromium 37개 통과.
-- `npm run build`: 기본 Turbopack의 PostCSS 프로세스·포트 EPERM으로 실패. 권한 조정 재실행도 동일.
-- `npm run build -- --webpack`: 통과. 기본 빌드 성공으로 대체해 기록하지 않는다.
-- 이번 적용·독립 검증 스크립트의 명시적 ESLint 및 `git diff --check`: 통과.
-
-46개 차트 중 전체 유료는 재조회에서도 99개였다. 관측하지 못한 순위를 생성하지 않았고
-운영 순위 테이블이 없어 공개 인기순 동기화·스키마 변경·배포는 수행하지 않았다.
-차트는 신규 선정과 발견 출처다. 아이콘은 신규·지원 정정 대상에 한해 갱신했으며 기존 전체
-아이콘 URL 차이의 교체로 표현하지 않는다.
-
-원본·백업·검토·단계별 dry-run/apply/repeat·`verification.json`·`live-verification.json`·검사 로그는
-`.data/refresh-2026-11-12/`에 있다. [앱별 출처와 반영 상세](data-update-2026-11-12.md)
-
-## 운영 데이터 전체 최신화 — 2026-11-13
-
-기존 등록 1,487개 전부와 신규 후보 48개를 공식 한국 App Store 자료로 조사했다. 기존 API는
-1,480개 정상·7개 notFound, 제품 페이지는 1,479개 정상·7개 404·DramaWave 1개 403이다.
-신규 API·페이지는 각각 48개 정상이며 버전 기록은 총 27,903건이다. 정상 페이지에 버전 기록이
-없는 공개 앱 52개(기존 49·신규 3개)는 API 버전으로 확인했다. DramaWave는 공식 페이지
-3회 모두 403이나 API는 정상이라 메타데이터만 갱신하고 판정을 유지했다. 기존 지원 262개는
-256개 원문·5개 현재 설명을 재확인했고 Fold Counter 1개는 현재 명시적 문구를 재확인하지
-못해 과거 근거와 지원 판정을 유지했다. 이를 전부 현재 지원 재검증 성공으로 표현하지 않는다.
-
-운영 백업·단계별 콘텐츠 16개 테이블 해시 대조·serializable 트랜잭션·advisory lock과
-dry-run 후 신규 48개 공개, 기존 현재 버전 75개·릴리스 노트 차이 44개, 기존 지원 정정 1개와
-신규 지원 7개를 반영했다. Holy Rosary 1개는 정상 KR notFound 반복 확인 후 보관했다.
-동일 ID의 이름 26개를 갱신하고 이전 이름을 별칭으로 보존했다. 6개는 한국어 이름만 변경해
-영어를 보존했으며 Fold Counter 영어 이름은 한국 스토어 영어 페이지의 실제 제목을 사용했다.
-아이콘은 신규 48개·기존 지원 정정 1개를 저장했고 기존 URL 차이 617개 전체를 교체하지 않았다.
-보관·신규·메타데이터·지원·이름 단계의 같은 입력 재실행에서 추가 변경 0개 및 16개 테이블
-해시 불변을 확인했다. 각 이름 배치의 익명 구/신 이름 한영 검색 104개가 통과했다.
-
-한국 시간 09:35:16 독립 DB 검증에서 등록 1,535개·공개 1,521개, 공식 지원 270개·근거 미확인
-1,251개, 초안 7개·보관 7개를 확인했다. 공개 1,521개 API 메타데이터 일치, 제품 페이지
-1,520개 신원과 페이지 버전 1,468개 일치, 신규 48개 차트 발견 출처와 최종 콘텐츠 해시를
-확인했다. 기존 근거·일반 검토일·이력을 보존했고 비공개 14개의 익명 행·아이콘·이력은 각각
-조회 0개였다. 정합성 25규칙 오류 0개, 의료 초안 경고 7개·최신 노트 밖 인용 경고 131개다.
-
-09:36:13 운영 HTTP 검사에서 한영 집계 2개·지원 상세 16개·버전 표본 6개·이름 검색 104개·
-보관 안내 2개로 HTML 130개를 확인했다. 신규 48개와 기존 지원 정정 1개의 아이콘 49개
-SHA-256이 DB와 일치했다. Holy Rosary는 한영 상세 HTTP 200의 streamed not-found·noindex·
-앱 정보 부재, 아이콘 404를 확인했다. 최종 DB·운영 HTTP 검사는 각각 첫 실행에서 통과했다.
-
-- `npm run lint`: 통과, 기존 경고 3개.
-- `npm run typecheck`: 통과.
-- `npm test`: 20개 파일·100개 통과.
-- `npm run test:e2e`: 초기 sandbox의 localhost listen EPERM으로 테스트 전 실패; 권한 조정 후 Chromium 37개 통과.
-- `npm run build`: 기본·권한 조정 재실행 모두 Turbopack의 PostCSS 프로세스·포트 EPERM으로 실패.
-- `npm run build -- --webpack`: 통과. 기본 Turbopack 통과로 기록하지 않는다.
-- 적용·독립 검증 배치 7개의 ESLint와 `git diff --check`: 통과.
-
-오늘 전체 무료·유료 차트는 각각 100개이며 초기 timeout·502와 정상 재조회 원문을 보존했다.
-운영 순위 테이블은 없어서 차트는 발견 출처로만 사용했다. 공개 인기순 동기화·스키마 변경·
-배포·상시 수집 활성화는 수행하지 않았다. 원본·백업·검토·실행·최종 DB 및 운영 결과는
-`.data/refresh-2026-11-13/`에 있고 테스트 로그는 그 아래 `checks/`에 있다.
-[앱별 공식 출처·예외·반영 상세](data-update-2026-11-13.md)
-
 
 ## 통합 앱 탐색 — 2026-11-13 (로컬 코드)
 
@@ -2759,7 +2633,6 @@ RLS 안내와 [유출 비밀번호 차단 미설정](https://supabase.com/docs/g
 CLI 도움말 도구의 npm registry 접근이 실패해 운영 시각 검토에는 연결 브라우저를 사용했다.
 기존 별도 변경은 유지하고 이번 기능의 코드·명세·검증 문서만 커밋 범위로 분리했다.
 
-
 ## AdSense 콘텐츠 반려 대응 — 2026-11-13
 
 사용자 제공 화면에서 소유권 확인 통과와 ‘게시자 콘텐츠가 없는 화면에 Google 게재 광고’
@@ -2799,7 +2672,6 @@ sandbox npm DNS 실패 후 설치된 Chromium과 권한 조정으로 검증했�
 Google 재심사를 요청하지 않았으며 콘텐츠 적합성·승인·광고 송출·CMP 동작을 해결했다고
 주장하지 않는다. 앱별 광고 재개 전 편집 검토와 Google 심사는 008 T016/T008에 남아 있다.
 
-
 ## 공개 ‘지원 안 함’ 분류 제거 — 2026-11-13 후속
 
 사용자 최신 지시에 따라 공개 상태를 지원 확인·지원 예정·지원 정보 없음의 세 분류로
@@ -2832,7 +2704,6 @@ unknown 검색은 이전 내부 값을 포함하며 집계에서도 합쳐 총�
 로그: `/tmp/duoready-status-{lint,types,unit,unit-final,db,e2e,e2e-stats,build,webpack,deploy}.log`.
 배포 소스 해시: `/tmp/duoready-status-manifest.json`.
 
-
 공개 도메인 승격 전후 각각 8개 HTTP 경로에서 ‘지원 안 함’/‘Not supported’와 이전 통계
 항목·광고 로더가 없음을 확인했다. `dpl_ERsdHFD8akRtyFoJyswVy2hbNBCy`를 기존 도메인에
 승격한 뒤 실제 공개 브라우저에서 한국어 1440px·영어 360px 화면을 확인했다.
@@ -2844,76 +2715,6 @@ unknown 검색은 이전 내부 값을 포함하며 집계에서도 합쳐 총�
 운영 증빙: `/tmp/duoready-status-{stage,live}-results.json`, `/tmp/duoready-status-browser.log`,
 `output/playwright/status-removal-{ko,en}.png`. 반영한 23개 제품 파일은 manifest의 해시와
 일치한다. 이번 범위의 작업은 009 T014–T015에 완료 표시했다.
-
-
-## 운영 데이터 전체 최신화 — 2026-11-20
-
-반영 전 16개 콘텐츠 테이블 해시는 11-13 최종 검증값과 같았다. 기존 등록 1,535개 전부와
-신규 후보 133개를 공식 한국 App Store 자료로 조사했다. 기존 API·제품 페이지는 각각 1,521개
-정상·14개 notFound/404(같은 집합, 7개는 기존 보관)이고 신규 133개는 모두 정상이다. 버전 기록은
-29,844건이다. 11-13의 DramaWave 403은 오늘 200으로 해소됐다. 기존 지원 270개는 262개 원문·7개
-현재 설명으로 재확인했고 Fold Counter 1개는 현재 명시적 문구를 재확인하지 못해 과거 근거와
-판정을 유지했다. 이를 전부 현재 지원 재검증 성공으로 표현하지 않는다.
-
-운영 백업·단계별 16개 테이블 해시 대조·serializable 트랜잭션·advisory lock과 dry-run 후
-KR 부재 7개 보관, 신규 133개 등록(132개 공개·의료 미매핑 초안 1개), 기존 현재 버전 508개,
-기존 지원 정정 12개·신규 지원 11개, 동일 ID 이름 18개(4개는 한국어만)를 반영했다. 각 단계의
-같은 입력 재실행에서 추가 변경 0개·해시 불변을 확인했다. 이름 배치의 첫 dry-run은 불필요한
-영어 페이지 입력 파일 부재로 DB 연결 전에 멈췄고 선택 입력으로 고친 뒤 dry-run부터 다시 했다.
-
-한국 시간 15:54 독립 DB 검증에서 등록 1,668개·공개 1,646개, 공식 지원 293개·지원 정보 없음
-1,353개, 초안 8개·보관 14개를 확인했다. 공개 1,646개 API 메타데이터·제품 페이지 신원 일치,
-페이지 버전 1,590개 일치·버전 기록 부재 56개, 신규 133개 차트 발견 출처와 최종 콘텐츠 해시를
-확인했다. 기존 근거·일반 검토일·이력을 보존했고 비공개 22개의 익명 행·아이콘·이력은 각각
-0개였다. 정합성 25규칙 오류 0개, 미매핑 초안 경고 8개·최신 노트 밖 인용 경고 158개다.
-
-15:55 운영 HTTP 검사에서 한영 세 분류 집계 2개·지원 상세 46개·버전 표본 6개·이름 검색 72개·
-보관 안내 14개로 HTML 140개를 확인했고 이전 ‘지원 안 함’ 분류는 렌더링되지 않았다. 아이콘
-144개 SHA-256이 DB와 일치했고 보관 7개 아이콘은 404였다. 두 최종 검사 모두 첫 실행에서 통과했다.
-
-- `npm run lint`: 통과, 기존 경고 3개·오류 0개.
-- `npm run typecheck`: 통과.
-- `npm test`: 22개 파일·127개 통과.
-- `npm run test:e2e`: 첫 실행은 Next.js 16.4.3 개발 서버의 보안 취약점 안내 종료로 테스트 전 실패; 재실행에서 Chromium 45개 통과.
-- `npm run build`: 첫 실행은 같은 안내(`SecurityFatalError`)로 중단; 재실행에서 기본 Turbopack 빌드 통과. 기존 tracing 경고 유지.
-
-공개 인기순 동기화·스키마 변경·배포·Next.js 업그레이드는 수행하지 않았다. 원본·백업·검토·실행·
-최종 DB 및 운영 결과는 `.data/refresh-2026-11-20/`, 테스트 로그는 그 아래 `checks/`에 있다.
-[앱별 공식 출처·예외·반영 상세](data-update-2026-11-20.md)
-
-
-## 운영 데이터 전체 최신화 — 2026-11-23
-
-반영 전 16개 콘텐츠 테이블 해시는 11-20 최종 검증값과 같았다. 기존 등록 1,668개 전부와
-신규 후보 101개를 공식 한국 App Store 자료로 조사했다. 기존 API·제품 페이지는 각각 1,654개
-정상, 14개 notFound/404(같은 집합)다. 신규 101개는 모두 정상이고 버전 기록은 31,366건이다.
-기존 지원 293개 중 284개는 원문, 8개는 현재 공식 문구로 재확인했다. Fold Counter 1개는
-현재 명시적 문구를 재확인하지 못해 과거 근거와 판정을 유지했다. 이전에 보관한
-Holy Rosary·Oxford Deluxe가 한국 스토어에 다시 나타났다. 해제 정책이 없어 보관을 유지했다.
-
-dry-run 후 KR 부재 2개를 보관하고 신규 101개를 등록·공개했다. 기존 현재 버전 144개, 기존
-지원 정정 3개·신규 지원 11개, 동일 ID 이름 3개도 반영했다. 각 단계의 같은 입력 재실행에서
-추가 변경 0개와 해시 불변을 확인했다. 신규 등록의 첫 세 실행은 zsh에서 묶음 인자가 나뉘지
-않아 대상 지정 누락으로 사전 거부됐다. DB 반영 전 롤백이었고 인자를 풀어 다시 실행했다.
-
-한국 시간 09:23 독립 DB 검증에서 등록 1,769개·공개 1,745개를 확인했다. 공식 지원 307개,
-지원 정보 없음 1,438개, 초안 8개·보관 16개다. 공개 1,745개의 API 메타데이터와 제품 페이지
-신원이 일치했다. 페이지 버전 1,685개가 일치했고 버전 기록 부재는 60개다. 신규 101개의
-차트 발견 출처와 최종 해시도 확인했다. 비공개 24개의 익명 조회는 0개였다. 정합성 25규칙
-오류는 0개, 경고는 미매핑 초안 8개·최신 노트 밖 인용 169개다.
-
-09:24 운영 HTTP 검사에서 HTML 52개를 확인했다. 아이콘 104개 SHA-256은 DB와 일치했다.
-보관 2개의 아이콘은 404였다. 두 최종 검사 모두 첫 실행에서 통과했다.
-
-- `npm run lint`: 통과, 기존 경고 3개·오류 0개.
-- `npm run typecheck`: 통과.
-- `npm test`: 22개 파일·127개 통과.
-- `npm run test:e2e`: 첫 실행은 Next.js 16.4.3 보안 안내 종료로 테스트 전 실패; 재실행에서 Chromium 45개 통과.
-- `npm run build`: 첫 실행은 `SecurityFatalError`로 중단; 재실행에서 기본 Turbopack 빌드 통과.
-
-공개 인기순 동기화·스키마 변경·배포·Next.js 업그레이드는 수행하지 않았다.
-[앱별 공식 출처·예외·반영 상세](data-update-2026-11-23.md)
-
 
 ## 콘텐츠 품질과 광고 재심사 준비 — 2026-11-23 (로컬 코드)
 
@@ -3087,37 +2888,6 @@ MD on Call, 건강보험25시, 나만의닥터, 닥터나우, 모바일 건강�
   닥터나우 ko/en·건강보험25시·모바일 건강보험증 상세 200, 건강보험25시 아이콘 200. sitemap은 856개로 그대로다
   (지원 정보 없음 상세는 색인 대상이 아니다). 운영 초안은 이제 0개다.
 
-## 운영 데이터 전체 최신화 — 2026-11-27
-
-사용자 요청(“데이터 최신화 ㄱ”)으로 진행했다. 11-24에 같은 요청으로 수집·검토했으나 운영 쓰기 단계가 권한 확인에서
-멈춰 반영하지 않았고, 11-27 재요청 때 전부 다시 수집했다. 반영 전 16개 콘텐츠 테이블 해시는 11-23 마지막 반영값과 같았다.
-기존 등록 1,885개 전부와 신규 후보 203개를 공식 한국 App Store 자료로 조사했다. 기존 API·제품 페이지는 각각 1,869개
-정상, 16개 notFound/404(같은 집합)다. 신규 203개는 모두 정상이고 버전 기록은 36,651건이다. 공식 차트는 25개 분류를
-포함한 52개이며, 전체 무료 차트는 기본 요청 시간 초과 두 번 뒤 같은 날 HTTP/1.1로 받았다. 기존 지원·부분 대응·지원 예정
-421개 중 411개는 원문, 9개는 현재 공식 문구로 재확인했다. Fold Counter 1개는 재확인하지 못해 과거 근거와 판정을 유지했다.
-
-dry-run 후 KR 부재 2개(Relax Melodies P·Fine° Rise)를 보관하고 신규 203개를 등록·공개했다. 기존 현재 버전 465개, 기존 지원
-정정 7개(지원 확인 5 · 부분 대응 2)·신규 지원 23개(지원 확인 19 · 부분 대응 4), 동일 ID 이름 14개도 반영했다. 각 단계의
-같은 입력 재실행에서 추가 변경 0개와 해시 불변을 확인했다. 반영 스크립트가 `partial`을 다루도록 고쳤다.
-
-한국 시간 13:49 독립 DB 검증에서 등록 2,088개·공개 2,072개를 확인했다. 지원 확인 427 · 부분 대응 23 · 지원 예정 1 ·
-지원 정보 없음 1,621, 초안 0개·보관 16개다. 공개 2,072개의 API 메타데이터와 제품 페이지 신원이 일치했다. 페이지 버전
-2,003개가 일치했고 버전 기록 부재는 69개다. 신규 203개의 차트 발견 출처와 최종 해시도 확인했다. 비공개 16개의 익명
-조회는 0개였다. 정합성 규칙 오류는 0개, 경고는 최신 노트 밖 인용 283개와 영어 요약 `needs-review` 5개다. 후자는 11-23
-부분 대응 기존 5개의 반영 전 상태이며 이번에 바꾸지 않았다.
-
-13:50 운영 HTTP 검사에서 HTML 128개를 확인했다. 아이콘 210개 SHA-256은 DB와 일치했다. 보관 2개의 아이콘은 404였다.
-두 최종 검사 모두 첫 실행에서 통과했다.
-
-- `npm run lint`: 통과, 경고 6개(모두 `.data/` 스크립트)·오류 0개.
-- `npm run typecheck`: 통과.
-- `npm test`: 23개 파일·139개 통과.
-- `npm run test:e2e`: Chromium 59개 통과.
-- `npm run build`: Next.js 16.4.6 기본 Turbopack 빌드 통과. 기존 코드의 동적 파일 시스템 추적 경고 4개.
-
-공개 인기순 동기화·스키마 변경·배포는 수행하지 않았다.
-[앱별 공식 출처·예외·반영 상세](data-update-2026-11-27.md)
-
 ## 존재하지 않는 페이지의 HTTP 404 — 2026-11-27
 
 - 문제: Search Console 확인 중, 보관된 앱(`/ko/apps/app-1255141711`), 없는 앱(`/ko/apps/nonexistent-xyz`), 없는 섹션(`/ko/foo`), 없는 보고서 날짜(`/ko/reports/2099-01-01`)가 운영에서 HTTP 200과 not-found 화면, `noindex`를 함께 반환하는 것을 확인했다(소프트 404). `src/app/[locale]/loading.tsx`가 모든 하위 페이지를 감싸서, 페이지의 `notFound()`가 실행되기 전에 200으로 스트리밍이 시작됐기 때문이다(Next.js 16 `loading.md`의 Status codes 항목).
@@ -3144,36 +2914,3 @@ dry-run 후 KR 부재 2개(Relax Melodies P·Fine° Rise)를 보관하고 신규
   모두 `current`, 공개 항목의 남은 `needs-review` 번역 0개.
 - 운영 확인: 5개 앱의 `/en` 상세는 영어 요약(`lang="en"`), `/ko` 상세는 한국어 요약(`lang="ko"`)을 보여 준다.
 - 코드 변경과 배포는 없다(데이터만 변경).
-
-## 운영 데이터 전체 최신화 — 2026-11-30
-
-사용자 요청(“오늘자로 데이터 다시 좀 수집해줘”)으로 진행했다. 반영 전 16개 콘텐츠 테이블 해시는 11-27 마지막 반영(영어 요약
-승인) 뒤 값과 같았다. 기존 등록 2,088개 전부와 신규 후보 97개를 공식 한국 App Store 자료로 조사했다. 기존 API·제품 페이지는
-각각 2,072개 정상, 16개 notFound/404(기존 보관과 같은 집합)다. DramaWave 제품 페이지 1개는 첫 수집 403 뒤 같은 날 재요청에서
-정상이었다. 신규 후보 중 SlotCairn(6838001523)은 API notFound·페이지 404라 등록하지 않았고 나머지 96개는 정상이다. 공식 차트
-52개는 첫 요청에서 모두 받았다. 기존 지원·부분 대응·지원 예정 451개 중 441개는 원문, 9개는 11-27과 같은 현재 공식 문구로
-재확인했다. Fold Counter 1개는 재확인하지 못해 과거 근거와 판정을 유지했다.
-
-dry-run 후 신규 96개를 등록·공개하고 기존 현재 버전 219개, 기존 지원 정정 6개(지원 확인 5 · 부분 대응 1)·신규 지원 6개(모두
-지원 확인), 동일 ID 이름 3개를 반영했다. 각 단계의 같은 입력 재실행에서 추가 변경 0개를 확인했다. 매머드오더(1486263787)는
-제품 페이지 2.0.4·한국 Lookup 2.0.3(재조회 동일)이라 저장 버전 2.0.3을 유지하고 버전 갱신에서 제외했다. 이 예외와 차트 부재 앱
-제외를 위해 이번 실행 스크립트(`.data/refresh-2026-11-30/`)에 확인 조건을 붙인 예외 처리를 추가했다.
-
-한국 시간 13:46 독립 DB 검증에서 등록 2,184개·공개 2,168개를 확인했다. 지원 확인 438 · 부분 대응 24 · 지원 예정 1 · 지원 정보
-없음 1,705, 초안 0개·보관 16개다. 공개 2,168개의 API 메타데이터와 제품 페이지 신원이 일치했고 페이지 버전 2,096개가 일치했다
-(버전 기록 부재 71개, Lookup 지연 1개는 저장값·Lookup·페이지 버전을 따로 확인). 신규 96개의 차트 발견 출처와 최종 해시도
-확인했다. 비공개 16개의 익명 조회는 0개였다. 정합성 규칙 오류는 0개, 경고는 최신 노트 밖 인용 291개다. 영어 요약
-`needs-review` 경고는 0개다.
-
-13:47 운영 HTTP 검사에서 HTML 44개, 지원 상세 12개, 이름 변경 검색 12개를 확인했다. 아이콘 102개 SHA-256은 DB와 일치했다.
-두 최종 검사 모두 첫 실행에서 통과했다. 독립 검증 스크립트는 첫 실행에서 보관 대상 목록 파일 부재, Lookup 지연 앱, 차트 부재 앱
-때문에 멈췄고, 각각 빈 보관 목록과 조건부 예외를 넣은 뒤 통과했다(운영 데이터는 바꾸지 않음).
-
-- `npm run lint`: 통과, 경고 7개(모두 `.data/` 스크립트)·오류 0개.
-- `npm run typecheck`: 통과.
-- `npm test`: 23개 파일·139개 통과.
-- `npm run test:e2e`: Chromium 59개 통과.
-- `npm run build`: 통과. 기존 코드의 동적 파일 시스템 추적 경고 4개.
-
-공개 인기순 동기화·스키마 변경·배포는 수행하지 않았다.
-[앱별 공식 출처·예외·반영 상세](data-update-2026-11-30.md)

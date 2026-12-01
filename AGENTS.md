@@ -13,7 +13,8 @@
 - Never expose service-role/secret keys. Future DB changes require migrations and RLS.
 - Do not create external projects or deploy as part of 001.
 - Validate with npm run lint, npm run typecheck, npm test, npm run test:e2e, npm run build.
-- Record verification honestly in docs/verification.md; keep tasks.md aligned with completed work.
+- Record verification of code, schema and product changes honestly in docs/verification.md; keep tasks.md aligned with completed work.
+- Production data refresh runs (collection, support decisions, apply/verify logs) are recorded locally in .data/data-updates/data-update-YYYY-MM-DD.md, not in Git. Do not add per-run sections to docs/verification.md, docs/assets.md, docs/popular-data.md, docs/data-quality.md or tasks.md.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

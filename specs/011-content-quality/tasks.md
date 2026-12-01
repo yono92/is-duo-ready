@@ -22,4 +22,4 @@
   placeholder 배경이라 모든 실제 아이콘 모서리에 배경이 보였다. 이미지가 있으면 틀이 단독으로 자르고 배경을
   투명하게 했다(`f9b8bab`). 운영 홈에 같은 규칙을 적용한 전후 비교, lint/typecheck·단위 139개·관련 E2E 19개 통과.
   배포 `dpl_9B3ntpanQCsH3NbVeo5692G4bEF9` Ready 후 운영 HTML에 `app-icon-image`와 새 이미지 클래스가 반영됐다.
-- [x] T011 보관 해제 2개(Holy Rosary·Oxford Deluxe) — docs/data-update-2026-11-23.md 후속 절.
+- [x] T011 보관 해제 2개(Holy Rosary·Oxford Deluxe).

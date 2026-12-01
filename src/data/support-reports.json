@@ -4,7 +4,6 @@
   "reports": [
     {
       "date": "2026-11-23",
-      "record": "docs/data-update-2026-11-23.md",
       "totals": {
         "published": 1745,
         "supported": 307,
@@ -308,7 +307,6 @@
     },
     {
       "date": "2026-11-20",
-      "record": "docs/data-update-2026-11-20.md",
       "totals": {
         "published": 1646,
         "supported": 293,

@@ -15,7 +15,6 @@ export type ReportApp = {
 };
 export type SupportReport = {
   date: string;
-  record: string;
   totals: {
     published: number;
     supported: number;
@@ -35,7 +34,7 @@ export type SupportReport = {
   notCounted: Localized[];
   apps: ReportApp[];
 };
-// Newest first. Each report is written from one verified refresh record.
+// Newest first. Each report is written from one verified production refresh.
 export const supportReports = (
   source as { version: number; country: 'KR'; reports: SupportReport[] }
 ).reports;

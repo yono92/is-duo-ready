@@ -10,7 +10,6 @@ it('keeps each update report internally consistent with its verified totals', ()
   expect([...dates].sort().reverse()).toEqual(dates);
   for (const report of supportReports) {
     expect(report.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(report.record).toBe(`docs/data-update-${report.date}.md`);
     const { totals } = report;
     expect(report.apps).toHaveLength(totals.supported - totals.previousSupported);
     expect(totals.reconfirmed).toBeLessThanOrEqual(totals.existingSupported);
