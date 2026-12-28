@@ -117,7 +117,7 @@ export default async function ReviewDetail({ params }: { params: Promise<{ id: s
           {t('receivedAt')}: {date(item.created_at)}
         </p>
       </header>
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 [overflow-wrap:anywhere] lg:grid-cols-2">
         <section>
           <Card padding={5} className="min-w-0 space-y-4 ">
             <h2 className="text-xl font-semibold">{t('published')}</h2>

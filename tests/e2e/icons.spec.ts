@@ -124,14 +124,15 @@ test('stored icons render offline, require draft authorization and disappear aft
     expect(external).toBe(0);
     await page.goto('/en?q=Fictional%20icon%20browser');
     await waitForDevice(page);
+    // The marquee also displays the icon in its original and repeated rows.
+    const card = page.getByTestId('app-card');
     await expect
       .poll(() =>
-        page
+        card
           .locator(`img[src$="/api/app-icons/${app.id}"]`)
           .evaluate((img) => (img as HTMLImageElement).naturalWidth),
       )
       .toBe(48);
-    const card = page.getByTestId('app-card');
     // The image can finish loading before the card's delegated surface handler hydrates.
     await expect(card).toHaveAttribute('data-pressable-container', 'true');
     await card.getByRole('heading', { name: 'Fictional icon browser', exact: true }).click();
