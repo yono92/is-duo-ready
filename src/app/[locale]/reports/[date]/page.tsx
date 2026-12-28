@@ -10,6 +10,8 @@ import { reportByDate, type ReportApp } from '@/lib/directory/reports';
 import type { DirectoryApp, Locale } from '@/lib/directory/types';
 import { dataSource, getPublishedAppsBySlugs } from '@/lib/data/directory';
 import { reportMetadata } from '@/lib/data/seo';
+import { ChartReading } from '@/components/directory/chart-reading';
+import { ReadingLinks } from '@/components/directory/reading-links';
 
 export async function generateMetadata({
   params,
@@ -43,7 +45,7 @@ export default async function Report({
       'supported',
       t('statValue.supported', { previous: totals.previousSupported, count: totals.supported }),
     ],
-    ['added', t('statValue.added', { count: totals.supported - totals.previousSupported })],
+    ['added', t('statValue.added', { count: report.apps.length })],
     ['published', t('statValue.published', { count: totals.published })],
     [
       'reconfirmed',
@@ -60,10 +62,12 @@ export default async function Report({
         href="/reports"
         className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground"
       >
-        <ArrowLeft size={16} />
-        {t('back')}
+        <span className="inline-flex items-center gap-2">
+          <ArrowLeft size={16} aria-hidden="true" />
+          {t('back')}
+        </span>
       </Link>
-      <article className="mx-auto my-12 max-w-3xl">
+      <article className="mx-auto my-10 max-w-3xl break-keep [overflow-wrap:anywhere]">
         <time dateTime={report.date} className="text-sm text-muted-foreground">
           {format.dateTime(new Date(`${report.date}T00:00:00+09:00`), {
             dateStyle: 'long',
@@ -74,6 +78,7 @@ export default async function Report({
           {report.title[locale]}
         </h1>
         <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{report.intro[locale]}</p>
+        {report.charts && <ChartReading charts={report.charts} locale={locale} />}
         <dl className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4" data-testid="report-stats">
           {stats.map(([key, value]) => (
             <div key={key} className="rounded-xl border p-4">
@@ -82,26 +87,52 @@ export default async function Report({
             </div>
           ))}
         </dl>
-        <h2 className="mt-12 text-2xl font-semibold">{t('appsTitle')}</h2>
-        {report.groups.map((group) => (
-          <section key={group.heading.en} className="mt-9">
+        <h2 id="report-top" className="mt-12 scroll-mt-32 text-2xl font-semibold">
+          {t('appsTitle')}
+        </h2>
+        {report.charts && (
+          <nav aria-label={t('contents')} className="mt-4 grid gap-x-4 sm:grid-cols-2">
+            {report.groups.map((group, i) => (
+              <Link
+                key={group.heading.en}
+                href={`#group-${i + 1}`}
+                className="text-sm text-primary"
+              >
+                <span className="inline-flex min-h-11 items-center py-2">
+                  {i + 1}. {group.heading[locale]}
+                </span>
+              </Link>
+            ))}
+          </nav>
+        )}
+        {report.groups.map((group, i) => (
+          <section id={`group-${i + 1}`} key={group.heading.en} className="mt-9 scroll-mt-32">
             <h3 className="text-xl font-semibold">{group.heading[locale]}</h3>
             <p className="mt-3 leading-relaxed text-muted-foreground">{group.body[locale]}</p>
-            <ul className="mt-5 space-y-4">
+            <ul className={report.charts ? 'mt-5 grid gap-4 sm:grid-cols-2' : 'mt-5 space-y-4'}>
               {group.apps.map((id) => {
                 const app = apps.get(id)!;
                 return (
-                  <li key={id}>
+                  <li key={id} id={`app-${id}`} className="scroll-mt-32">
                     <ReportEntry
                       app={app}
                       live={live.get(app.slug)}
                       resolved={dataSource() === 'postgres'}
                       locale={locale}
+                      sharedSource={
+                        group.apps.length > 1 &&
+                        group.apps.every((key) => apps.get(key)?.sourceUrl === app.sourceUrl)
+                      }
                     />
                   </li>
                 );
               })}
             </ul>
+            {report.charts && (
+              <Link href="#report-top" className="hero-link">
+                {t('backToContents')}
+              </Link>
+            )}
           </section>
         ))}
         <section className="mt-12 border-t pt-9">
@@ -126,6 +157,7 @@ export default async function Report({
         <p className="mt-9 border-t pt-6 text-sm leading-relaxed text-muted-foreground">
           {t('method')}
         </p>
+        <ReadingLinks locale={locale} />
       </article>
     </main>
   );
@@ -136,12 +168,14 @@ async function ReportEntry({
   live,
   resolved,
   locale,
+  sharedSource,
 }: {
   app: ReportApp;
   live: DirectoryApp | undefined;
   // Fixture previews cannot resolve real apps; only real data may report a removal.
   resolved: boolean;
   locale: Locale;
+  sharedSource: boolean;
 }) {
   const t = await getTranslations('Reports');
   const name = live?.names[locale] ?? app.name;
@@ -167,11 +201,13 @@ async function ReportEntry({
           </p>
         </div>
       </div>
-      <p className="mt-4 leading-relaxed">{app.summary[locale]}</p>
+      {!sharedSource && <p className="mt-4 leading-relaxed">{app.summary[locale]}</p>}
       <figure className="mt-4">
-        <blockquote className="whitespace-pre-wrap break-words border-l-2 pl-4 text-sm leading-relaxed">
-          {app.quote}
-        </blockquote>
+        {!sharedSource && (
+          <blockquote className="whitespace-pre-wrap break-words border-l-2 pl-4 text-sm leading-relaxed">
+            {app.quote}
+          </blockquote>
+        )}
         <figcaption className="mt-2 text-xs text-muted-foreground">
           <Link
             href={app.sourceUrl}

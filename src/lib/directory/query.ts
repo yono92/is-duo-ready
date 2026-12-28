@@ -6,7 +6,7 @@ import {
   type DirectoryQuery,
   type Locale,
 } from './types';
-import { directoryStats } from './stats';
+import { categoryBreakdown, directoryStats } from './stats';
 export const PAGE_SIZE = 24;
 export const defaultQuery: DirectoryQuery = {
   q: '',
@@ -77,6 +77,12 @@ export function selectApps(apps: DirectoryApp[], query: DirectoryQuery, locale: 
         app.core === true || (app.chartRank != null && app.chartRank > 0 && app.chartRank <= 100);
       const priority = Number(familiar(b)) - Number(familiar(a));
       if (priority) return priority;
+      if (!needle) {
+        const statusOrder =
+          publicStatuses.indexOf(publicSupportStatus(a.status)) -
+          publicStatuses.indexOf(publicSupportStatus(b.status));
+        if (statusOrder) return statusOrder;
+      }
       const rank = (a.chartRank ?? Infinity) - (b.chartRank ?? Infinity);
       if (rank) return rank;
     }
@@ -108,5 +114,6 @@ export function selectApps(apps: DirectoryApp[], query: DirectoryQuery, locale: 
     page,
     pages,
     stats: directoryStats(publicApps),
+    categoryStats: categoryBreakdown(publicApps),
   };
 }

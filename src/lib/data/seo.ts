@@ -6,7 +6,8 @@ import { publicSupportStatus, type DirectoryApp, type Locale } from '@/lib/direc
 import type { SupportReport } from '@/lib/directory/reports';
 
 type Environment = Record<string, string | undefined>;
-type Page = 'home' | 'updates' | 'methodology' | 'submit' | 'privacy' | 'about' | 'reports';
+type Page =
+  'home' | 'updates' | 'methodology' | 'submit' | 'privacy' | 'about' | 'reports' | 'guide';
 
 export function publicSiteAllowed(env: Environment) {
   if (
@@ -103,7 +104,7 @@ export function pageMetadata(locale: Locale, page: Page, env: Environment = proc
     locale,
     page === 'home' ? '' : `/${page}`,
     page === 'home' ? title : `${title} · ${seoConfig.siteName}`,
-    !['privacy', 'about', 'reports'].includes(page) &&
+    !['privacy', 'about', 'reports', 'guide'].includes(page) &&
       (env.DIRECTORY_DATA_SOURCE === 'fixtures' || !env.DIRECTORY_DATA_SOURCE)
       ? copy.fixtureDescription
       : description,
@@ -140,6 +141,21 @@ export function appMetadata(
 
 export function indexableApp(app: DirectoryApp) {
   return !app.fictional && publicSupportStatus(app.status) !== 'unknown';
+}
+
+export function readingMetadata(
+  locale: Locale,
+  reading: { slug: string; title: Record<Locale, string>; intro: Record<Locale, string> },
+  env: Environment = process.env,
+) {
+  return metadataFor(
+    locale,
+    `/guide/${reading.slug}`,
+    `${reading.title[locale]} · ${seoConfig.siteName}`,
+    reading.intro[locale],
+    true,
+    env,
+  );
 }
 
 export function reportMetadata(

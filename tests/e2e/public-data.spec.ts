@@ -240,11 +240,28 @@ for (const [index, locale] of ['ko', 'en'].entries())
       // Source cards show the evidence without publication-date metadata.
       await expect(page.locator('[id^="evidence-"]').getByText(/2026/)).toHaveCount(0);
       await expect(page.getByText('3.0', { exact: true })).toBeVisible();
-      await expect(page.getByText('2.0', { exact: true })).toBeVisible();
+      await expect(page.locator('dd').getByText('2.0', { exact: true })).toBeVisible();
+      const version = locale === 'ko' ? ko.AppScope : en.AppScope;
+      const compare = page.getByRole('region', { name: version.title });
+      const input = compare.getByRole('textbox', { name: version.label });
+      await input.fill('3.0');
+      await expect(compare.getByRole('status')).toHaveText(version.different);
+      await input.fill('v2.0');
+      await expect(compare.getByRole('status')).toHaveText(
+        version.match.replace('{version}', '2.0'),
+      );
+      await expect(compare.getByRole('link', { name: version.source })).toHaveAttribute(
+        'href',
+        /^#evidence-/,
+      );
       expect(await page.evaluate(() => Object.hasOwn(window, 'fakeEvidence'))).toBe(false);
       await expect(page.getByText('PRIVATE E2E NOTE')).toHaveCount(0);
-      if (locale === 'ko')
-        await expect(page.getByText(ko.Directory.original, { exact: true })).toBeVisible();
+      if (locale === 'ko') {
+        const summary = page.locator('article > p[lang="en"]');
+        await expect(summary).toHaveText('Fictional public test. No actual support claim.');
+        await expect(page.locator('article > p[lang="en"] + p')).toHaveText(ko.Directory.original);
+        await expect(page.locator('article > p[lang="en"] + p')).toBeVisible();
+      }
       for (const width of [360, 768, 1440]) {
         await page.setViewportSize({ width, height: 1000 });
         await expect
@@ -256,6 +273,8 @@ for (const [index, locale] of ['ko', 'en'].entries())
           .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
           .analyze();
         expect(scan.violations).toEqual([]);
+        if (width === 360 && locale === 'ko' && theme === 'light')
+          await compare.screenshot({ path: 'test-results/duo-version-ko.png' });
         if (width === 360 || width === 1440)
           await page.screenshot({
             path: `test-results/public-${locale}-${theme}-${width}.png`,

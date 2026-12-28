@@ -3,12 +3,56 @@ import AxeBuilder from '@axe-core/playwright';
 import ko from '../../src/messages/ko.json' with { type: 'json' };
 import en from '../../src/messages/en.json' with { type: 'json' };
 import reports from '../../src/data/support-reports.json' with { type: 'json' };
+import { scenes } from '../../src/messages/guide';
 
 const messages = { ko, en } as const;
 const latest = reports.reports[0];
 
 for (const locale of ['ko', 'en'] as const) {
   const m = messages[locale];
+
+  test(`${locale} task guide leads to a specific source and the confirmed directory`, async ({
+    page,
+  }) => {
+    await page.goto(`/${locale}`);
+    const guide = page.getByRole('link', { name: m.Guide.link });
+    await guide.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(new RegExp(`/${locale}/guide$`));
+    await expect(page.getByRole('heading', { level: 1, name: m.Guide.title })).toBeVisible();
+    await expect(page.locator('script[src*="adsbygoogle"]')).toHaveCount(0);
+    for (const scene of scenes) {
+      const section = page.getByRole('region', { name: scene.question[locale] });
+      for (const example of scene.examples) {
+        await expect(section).toContainText(example.reading[locale]);
+        await expect(
+          section.locator(`a[href="/${locale}/reports/${example.date}#app-${example.appStoreId}"]`),
+        ).toHaveCount(1);
+      }
+    }
+    const scene = scenes[1];
+    await page.getByRole('link', { name: scene.label[locale], exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`#${scene.id}$`));
+    const { date, appStoreId } = scene.examples[0];
+    const source = page.locator(`a[href="/${locale}/reports/${date}#app-${appStoreId}"]`);
+    await source.focus();
+    await page.keyboard.press('Enter');
+    const entry = page.locator(`#app-${appStoreId}`);
+    await expect(entry).toBeInViewport();
+    await expect(entry.getByRole('link', { name: m.Reports.originalQuote })).toHaveAttribute(
+      'href',
+      `https://apps.apple.com/kr/app/id${appStoreId}`,
+    );
+    await page.goto(`/${locale}/reports`);
+    await expect(page.getByRole('link', { name: m.Reports.changes })).toHaveAttribute(
+      'href',
+      `/${locale}/updates`,
+    );
+    await guide.click();
+    await page.getByRole('link', { name: m.Guide.browse }).click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}\\?status=supported#directory-heading$`));
+    await expect(page.getByTestId('app-card').first()).toBeVisible();
+  });
 
   test(`${locale} about page explains operator, sources, limits and contact`, async ({ page }) => {
     await page.goto(`/${locale}/about`);
@@ -77,6 +121,10 @@ for (const locale of ['ko', 'en'] as const) {
 }
 
 for (const [path, width, theme] of [
+  ['/ko/guide', 360, 'light'],
+  ['/en/guide', 360, 'dark'],
+  ['/ko/guide', 768, 'dark'],
+  ['/en/guide', 1440, 'light'],
   ['/ko/about', 360, 'light'],
   ['/en/about', 1440, 'dark'],
   ['/ko/reports', 768, 'dark'],

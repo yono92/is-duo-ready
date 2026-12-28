@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { connect, asActor } from './helpers.ts';
 import { fictionalCharts } from '../fixtures/chart-rankings.ts';
 import { syncChartRankings } from '../../scripts/lib/chart-rankings.ts';
-import { queryDirectory } from '../../src/lib/data/postgres-query.ts';
+import { queryDirectory, queryPublicStatuses } from '../../src/lib/data/postgres-query.ts';
 import type { DirectoryQuery } from '../../src/lib/directory/types.ts';
 import { coreAppStoreIds } from '../../src/lib/directory/core-apps.ts';
 
@@ -92,6 +92,18 @@ test('chart sorting preserves the catalogue, support history and public/admin bo
         6,
       );
       const free = await queryDirectory(client, query, 'en');
+      const index = await queryPublicStatuses(client);
+      assert.deepEqual(
+        index.map((row) => row.id).sort(),
+        apps
+          .slice(0, 4)
+          .map((app) => app.storeId)
+          .sort(),
+      );
+      assert.deepEqual(
+        index.find((row) => row.id === apps[0].storeId),
+        { id: apps[0].storeId, slug: apps[0].slug, status: 'supported' },
+      );
       assert.equal(free.total, 4);
       assert.deepEqual(
         free.apps.map((a) => a.slug),
@@ -110,6 +122,20 @@ test('chart sorting preserves the catalogue, support history and public/admin bo
       assert.equal(familiar.total, 4);
       assert.deepEqual(familiar.stats, free.stats);
       assert.deepEqual(familiar.ranking, free.ranking);
+      const home = await queryDirectory(client, { ...query, q: '', sort: 'familiar' }, 'en');
+      assert.deepEqual(
+        home.apps.map((a) => a.slug),
+        [apps[0].slug, apps[2].slug, apps[1].slug, apps[3].slug],
+      );
+      assert.deepEqual(home.categoryStats, free.categoryStats);
+      assert.equal(
+        home.categoryStats.reduce((sum, item) => sum + item.total, 0),
+        4,
+      );
+      assert.equal(
+        home.categoryStats.reduce((sum, item) => sum + item.supported, 0),
+        2,
+      );
       // A free-chart app is promoted independently of support status; specialists remain.
       assert.deepEqual(
         familiar.apps.map((app) => app.core),

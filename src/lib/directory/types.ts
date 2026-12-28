@@ -80,12 +80,14 @@ export type RealDirectoryApp = DirectoryBase & {
 export type DirectoryApp =
   (DirectoryBase & { fictional: true; evidence: readonly [] }) | RealDirectoryApp;
 export type DirectoryStats = { total: number } & Record<SupportStatus, number>;
+export type CategoryStats = { category: Category; total: number; supported: number };
 export type DirectoryResult = {
   apps: DirectoryApp[];
   total: number;
   page: number;
   pages: number;
   stats: DirectoryStats;
+  categoryStats: CategoryStats[];
   ranking?: { sourceUrl: string; observedAt: string } | null;
 };
 export type PublicHistory = {

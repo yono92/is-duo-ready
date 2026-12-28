@@ -58,6 +58,9 @@ for (const scenario of scenarios) {
     assert.ok(html, 'Production server did not become ready');
     assert.equal(html.includes('data-testid="app-card"'), scenario.visible);
     assert.equal(html.includes('Paper Grove'), scenario.visible);
+    const statuses = await fetch(`${base}/api/directory/statuses`);
+    assert.equal(statuses.status, scenario.visible ? 200 : 503);
+    assert.equal((await statuses.text()).includes('sample-01'), scenario.visible);
     if (scenario.variables.VERCEL) {
       assert.ok(
         html.includes('data-testid="device-model"'),

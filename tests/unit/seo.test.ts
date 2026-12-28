@@ -37,6 +37,19 @@ test('privacy metadata describes the actual disclosure even in a fixture preview
   }
 });
 
+test('the guide has localized metadata and keeps the production indexing gate', () => {
+  for (const locale of ['ko', 'en'] as const) {
+    expect(pageMetadata(locale, 'guide', production)).toMatchObject({
+      description: seoConfig.locales[locale].guide.description,
+      alternates: { canonical: `https://example.com/${locale}/guide` },
+      robots: { index: true, follow: true },
+    });
+    expect(
+      pageMetadata(locale, 'guide', { ...production, VERCEL_ENV: 'preview' }).robots,
+    ).toMatchObject({ index: false });
+  }
+});
+
 afterEach(() => vi.unstubAllEnvs());
 
 function productionEnvironment(overrides: Record<string, string | undefined> = {}) {

@@ -8,6 +8,19 @@ export async function selectOption(page: Page, field: Locator, label: string) {
   await field.click();
   const option = page.getByRole('option', { name: label, exact: true });
   await expect(option).toBeVisible();
+  // Astryx measures the anchor on the next frame, then animates the popover.
+  // A visible option can still move between pointer down and pointer up.
+  await option.evaluate(async (element) => {
+    await new Promise(requestAnimationFrame);
+    const transitions = [];
+    for (let node: Element | null = element; node; node = node.parentElement) {
+      for (const animation of node.getAnimations()) {
+        if (animation.effect?.getTiming().iterations !== Infinity)
+          transitions.push(animation.finished);
+      }
+    }
+    await Promise.allSettled(transitions);
+  });
   await option.click();
   await expect(field).toContainText(label);
 }

@@ -15,11 +15,21 @@ export type ReportApp = {
 };
 export type SupportReport = {
   date: string;
+  charts?: {
+    kind: 'top-free' | 'top-paid';
+    source: string;
+    observedAt: string;
+    count: number;
+    confirmed: number;
+    examples: { id: string; rank: number; name: string }[];
+  }[];
   totals: {
     published: number;
     supported: number;
     unknown: number;
     previousSupported: number;
+    archivedSupported?: number;
+    partial?: number;
     newApps: number;
     versionUpdates: number;
     archived: number;

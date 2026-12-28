@@ -3,6 +3,1135 @@
   "country": "KR",
   "reports": [
     {
+      "date": "2026-12-28",
+      "totals": {
+        "published": 2561,
+        "supported": 545,
+        "partial": 28,
+        "unknown": 1988,
+        "previousSupported": 493,
+        "archivedSupported": 2,
+        "newApps": 141,
+        "versionUpdates": 1149,
+        "archived": 22,
+        "renamed": 51,
+        "reconfirmed": 504,
+        "existingSupported": 522
+      },
+      "title": {
+        "ko": "무료 인기 앱 100개 중 듀오 지원을 확인한 앱은 9개",
+        "en": "Nine of Korea’s top 100 free apps have confirmed Duo support"
+      },
+      "summary": {
+        "ko": "한국 무료 차트와 유료 차트의 지원 정보는 왜 다르게 보일까요? 12월 28일 공개 자료로 차이를 짚고, 새로 확인한 54개 앱에서 달라지는 작업을 살펴봤어요.",
+        "en": "We compared the Korean free and paid charts on December 28 and examined what 54 newly confirmed apps say about using the two screens."
+      },
+      "intro": {
+        "ko": "여행을 준비하는 사람에게는 예약 도중 화면을 접어도 날짜가 남는지가 중요합니다. 그런데 인기 순위도, ‘듀오 지원’이라는 말도 그 답을 주지 않습니다. 한국 앱스토어의 두 차트에서 공식 자료를 찾을 수 있는 앱을 세고, 어떤 동작까지 약속하는지 따로 읽었습니다.",
+        "en": "If you fold your phone halfway through a booking, will your dates survive? A chart position and a support badge both leave that question open. We counted apps with official support information on two Korean charts, then read what the sources actually promise."
+      },
+      "groups": [
+        {
+          "heading": {
+            "ko": "외출 전 가장 먼저 확인할 것은 입력값입니다",
+            "en": "Before you leave, check what happens to your entries"
+          },
+          "body": {
+            "ko": "Currenzy는 화면을 바꿔도 금액과 통화가 유지된다고 구체적으로 씁니다. 트립닷컴은 양쪽 화면에서 예약할 수 있다고 밝히지만 객실 선택이 유지된다고 명시하지는 않습니다. 예약 버튼을 누르기 전에 날짜와 인원만 넣고 한 번 접어 보면 두 설명의 차이를 확인할 수 있습니다.",
+            "en": "Currenzy names the amount and currencies it preserves. Trip.com describes booking on either display but makes no specific promise about a selected room. Enter dates and party size, then fold once before committing to a booking."
+          },
+          "apps": ["719162125", "681752345", "311867728", "6738063154", "393499958", "1535753817"]
+        },
+        {
+          "heading": {
+            "ko": "작업 공간이 커지는 세 가지 방식",
+            "en": "Three ways to use the extra space"
+          },
+          "body": {
+            "ko": "글을 이어 쓰려면 편집 위치가, 초고를 재배열하려면 코르크보드가, 디자인을 고치려면 미리보기가 중요합니다. 아래 세 앱은 각각 다른 문제를 풉니다. 파일룸의 ‘화면 너비’처럼 문서 자체가 넓어지는 사례는 편집기 두 개를 띄우는 기능과 구분해 읽었습니다.",
+            "en": "Keeping your place, rearranging a draft on a corkboard and seeing a preview while editing solve three different problems. Compare these with a viewer that fills the width. A wider document alone tells us little about editing two documents at once."
+          },
+          "apps": [
+            "6791346340",
+            "972387337",
+            "1524540481",
+            "6807305133",
+            "1113153706",
+            "6825376815",
+            "6760173601",
+            "6836708665"
+          ]
+        },
+        {
+          "heading": {
+            "ko": "재생하면서 다음 항목을 고를 수 있을까",
+            "en": "Can you pick the next item while playing?"
+          },
+          "body": {
+            "ko": "Pocket Casts는 운영체제 버전과 창 너비를 조건으로 제시합니다. 같은 기기라도 앱 창이 좁으면 양쪽 보기로 바뀌지 않을 수 있습니다. 반면 멜론은 듀오용 화면을 적용했다고만 밝혔습니다. 두 앱의 재생 대기열이 같은 위치에 뜬다고 추정하지 않았습니다.",
+            "en": "Pocket Casts specifies an operating system version and a window width requirement. A narrow window can matter even on the same phone. Melon confirms a Duo layout without describing the queue. The two statements support different conclusions about where to look for the next track."
+          },
+          "apps": [
+            "414834813",
+            "1009747025",
+            "415597317",
+            "313904711",
+            "511852665",
+            "1585702412",
+            "414417836",
+            "6755921847"
+          ]
+        },
+        {
+          "heading": {
+            "ko": "기록이 늘어나는 것과 한눈에 보이는 것은 다릅니다",
+            "en": "A different view of the same records"
+          },
+          "body": {
+            "ko": "AutoSleep은 그래프의 폭과 한 줄에 보이는 타일을, Bevel은 두 칸을 쓰는 화면의 이름을 적었습니다. 두 앱에서 바뀐 것은 기록을 보는 방법입니다. 이 자료로 센서 정확도나 분석 성능을 비교할 수는 없습니다.",
+            "en": "AutoSleep describes wider graphs and more tiles per row. Bevel names the screens with two panes. Both statements concern how existing records appear. Neither provides a basis for comparing sensor accuracy."
+          },
+          "apps": [
+            "1164801111",
+            "6456176249",
+            "766098740",
+            "529443604",
+            "673980122",
+            "1056415219",
+            "1175807581",
+            "333195169",
+            "6776093631"
+          ]
+        },
+        {
+          "heading": {
+            "ko": "접은 채 쓰는 사람에게 유용한 단서",
+            "en": "Clues for people who mostly use the outer screen"
+          },
+          "body": {
+            "ko": "Enlevel Dungeon은 접은 상태에서 게임 영역이 커진다고 하고 Hue Disco는 탭이 옆으로 이동한다고 설명합니다. 같은 면적이라도 화면에 남는 버튼이 다릅니다. 가로로 긴 영상이나 게임을 쓴다면 바깥 화면에서 자주 누르는 조작부부터 살펴보세요.",
+            "en": "Enlevel Dungeon describes a larger game view when folded. Hue Disco moves tabs to the side. For wide content, the usable space depends on which controls stay on screen. Start with the buttons you reach for most when folded."
+          },
+          "apps": [
+            "6828269621",
+            "6836256795",
+            "581258186",
+            "1606356401",
+            "6738703497",
+            "412366083",
+            "793232740",
+            "685784609",
+            "625740630"
+          ]
+        },
+        {
+          "heading": {
+            "ko": "한국 앱스토어 기획전으로 확인한 일곱 앱",
+            "en": "Seven entries from Apple’s Korean collection"
+          },
+          "body": {
+            "ko": "Apple은 안팎 화면을 활용하는 앱을 한 기획전에서 소개했습니다. 아래 일곱 앱의 근거는 같은 글입니다. 이 글에서 앱별 적용 버전이나 두 쪽 읽기, 자막 위치처럼 세부 동작까지 밝히지는 않았습니다.",
+            "en": "These seven listings share one Apple editorial source about the two displays. It gives no per-app release numbers and leaves details such as two-page reading and subtitle placement unspecified."
+          },
+          "apps": [
+            "1422751774",
+            "400101401",
+            "1213788923",
+            "365494029",
+            "1147874819",
+            "338813698",
+            "420615104"
+          ]
+        },
+        {
+          "heading": {
+            "ko": "지원 공지에서 더 확인해야 할 내용",
+            "en": "What short announcements leave open"
+          },
+          "body": {
+            "ko": "화면 최적화와 기기 지원을 명시한 공지 중에는 적용 범위가 한 줄로 끝나는 경우도 있습니다. 이때는 공지의 버전을 먼저 맞추고, 자신이 가장 자주 쓰는 화면 하나를 골라 접기 전후에 다시 선택해야 하는 항목을 비교하는 편이 유용합니다.",
+            "en": "Some release notes announce support in a single line. Match the version first. Then pick one screen you use often and count the selections you have to repeat after a fold."
+          },
+          "apps": [
+            "1015882004",
+            "333202454",
+            "378730210",
+            "6770823399",
+            "6636468891",
+            "6472636728",
+            "926415425"
+          ]
+        }
+      ],
+      "notCounted": [
+        {
+          "ko": "알라딘 eBook과 AltoPaint, Voice Recorder, Universalis는 부분 대응으로 분류했습니다. 개선 안내를 근거로 앱 전체가 최적화됐다고 확대 해석하지 않았습니다.",
+          "en": "Aladin eBook, AltoPaint, Voice Recorder and Universalis entered partial support. We limited each conclusion to the scope of the announced change."
+        },
+        {
+          "ko": "기존 공개 앱에서 43개, 새로 등록한 앱에서 11개의 지원을 확인했습니다. 한국 스토어에서 빠진 지원 확인 앱 2개를 제외하면 순증은 52개입니다. 모두 이날 출시된 기능이라는 뜻은 아닙니다.",
+          "en": "We confirmed 43 existing listings and 11 newly listed apps. Two confirmed apps left the Korean catalogue, giving a net increase of 52. The features may have shipped earlier."
+        },
+        {
+          "ko": "직전 지원·부분 대응·예정 앱 중 한국 스토어에 남은 522개에서 504개의 기존 근거를 다시 찾았습니다. 18개는 이전 인용과 같은 표현을 찾지 못했습니다. 문구가 사라진 것만으로 기존 판정을 바꾸지 않았습니다.",
+          "en": "Among 522 previously confirmed, partial or planned listings still available, we located 504 prior sources again. For 18 we could not match the earlier wording. That alone did not warrant reversing the decision."
+        }
+      ],
+      "charts": [
+        {
+          "source": "https://rss.marketingtools.apple.com/api/v2/kr/apps/top-free/100/apps.json",
+          "observedAt": "2026-12-28T05:38:20.650Z",
+          "kind": "top-free",
+          "count": 100,
+          "confirmed": 9,
+          "examples": [
+            {
+              "id": "6760173601",
+              "rank": 2,
+              "name": "Meta Muse"
+            },
+            {
+              "id": "6738063154",
+              "rank": 4,
+              "name": "네이버플러스 스토어"
+            },
+            {
+              "id": "681752345",
+              "rank": 17,
+              "name": "Trip.com 트립닷컴 - 여행 할인 예약"
+            },
+            {
+              "id": "6738967378",
+              "rank": 31,
+              "name": "Edits: 비디오 편집기"
+            },
+            {
+              "id": "1464496236",
+              "rank": 38,
+              "name": "카카오페이"
+            },
+            {
+              "id": "1535753817",
+              "rank": 44,
+              "name": "Pass-Ni Smart Login"
+            },
+            {
+              "id": "6781998623",
+              "rank": 45,
+              "name": "101cam - 필름 & 디지털 카메라"
+            },
+            {
+              "id": "416048305",
+              "rank": 65,
+              "name": "메이투 Meitu - 얼굴보정·인물 리터치·AI기능"
+            },
+            {
+              "id": "1018769995",
+              "rank": 90,
+              "name": "당근"
+            }
+          ]
+        },
+        {
+          "source": "https://rss.marketingtools.apple.com/api/v2/kr/apps/top-paid/100/apps.json",
+          "observedAt": "2026-12-28T05:38:24.334Z",
+          "kind": "top-paid",
+          "count": 98,
+          "confirmed": 26,
+          "examples": [
+            {
+              "id": "6822194774",
+              "rank": 18,
+              "name": "TypeDraw: Your Notebook"
+            },
+            {
+              "id": "6832087760",
+              "rank": 23,
+              "name": "Chord Lab"
+            },
+            {
+              "id": "1164801111",
+              "rank": 25,
+              "name": "AutoSleep - Watch를 이용한 수면 분석"
+            },
+            {
+              "id": "6779939767",
+              "rank": 28,
+              "name": "Runa: RPG Maker & VN Player"
+            },
+            {
+              "id": "1449584007",
+              "rank": 29,
+              "name": "Koala Sampler • Beat Maker"
+            },
+            {
+              "id": "1116905928",
+              "rank": 31,
+              "name": "nPlayer"
+            },
+            {
+              "id": "6817174744",
+              "rank": 41,
+              "name": "오리집"
+            },
+            {
+              "id": "298206806",
+              "rank": 43,
+              "name": "iReal Pro"
+            },
+            {
+              "id": "6814210373",
+              "rank": 46,
+              "name": "Auday - All-Day Watch Recorder"
+            },
+            {
+              "id": "904237743",
+              "rank": 48,
+              "name": "Things 3"
+            },
+            {
+              "id": "1351831223",
+              "rank": 52,
+              "name": "만화와 텍스트 - TXT 와 압축파일(+ PDF) 뷰어"
+            },
+            {
+              "id": "1075462280",
+              "rank": 57,
+              "name": "My Aurora Forecast Pro"
+            },
+            {
+              "id": "1489470545",
+              "rank": 60,
+              "name": "iFacialMocap"
+            },
+            {
+              "id": "6836256795",
+              "rank": 64,
+              "name": "Floaty"
+            },
+            {
+              "id": "1062022008",
+              "rank": 69,
+              "name": "LumaFusion"
+            },
+            {
+              "id": "6803329435",
+              "rank": 71,
+              "name": "Chromagraph Camera"
+            },
+            {
+              "id": "6747717070",
+              "rank": 74,
+              "name": "VoidLink"
+            },
+            {
+              "id": "6768040383",
+              "rank": 80,
+              "name": "GR Snap - 리코 GR Image Sync"
+            },
+            {
+              "id": "304731501",
+              "rank": 81,
+              "name": "Tempo - Metronome 메트로놈"
+            },
+            {
+              "id": "308998718",
+              "rank": 82,
+              "name": "Amazing Slow Downer"
+            },
+            {
+              "id": "315638828",
+              "rank": 85,
+              "name": "YBM 올인올 일한일 사전 - JpKoJp DIC"
+            },
+            {
+              "id": "754105884",
+              "rank": 89,
+              "name": "NightCap 카메라: 장노출 촬영"
+            },
+            {
+              "id": "6443677513",
+              "rank": 92,
+              "name": "Keka •"
+            },
+            {
+              "id": "6827308965",
+              "rank": 93,
+              "name": "Widezilla Browser"
+            },
+            {
+              "id": "6830004679",
+              "rank": 94,
+              "name": "Sidefill: 아이폰 듀오 사파리 전체화면"
+            },
+            {
+              "id": "6498623389",
+              "rank": 98,
+              "name": "Folium"
+            }
+          ]
+        }
+      ],
+      "apps": [
+        {
+          "appStoreId": "719162125",
+          "kind": "existing",
+          "name": "Currenzy",
+          "supportVersion": "4.6.2",
+          "quote": "On iPhone Duo, keep Bookmarks beside the converter and carry on with the same amount and currencies as you fold or unfold.",
+          "sourceUrl": "https://apps.apple.com/kr/app/id719162125",
+          "observedAt": "2026-12-28T05:56:09.046Z",
+          "summary": {
+            "ko": "듀오에서 즐겨찾기와 환율 계산기를 나란히 보고, 화면을 접거나 펼쳐도 금액과 통화를 유지합니다.",
+            "en": "Duo shows bookmarks next to the converter and preserves the amount and currencies through a fold."
+          },
+          "slug": "app-719162125"
+        },
+        {
+          "appStoreId": "681752345",
+          "kind": "existing",
+          "name": "Trip.com 트립닷컴 - 여행 할인 예약",
+          "supportVersion": "8.63.2",
+          "quote": "트립닷컴이 iPhone Duo에 맞춰 완벽하게 최적화되었어요. 화면을 접든 펼치든 예약을 매끄럽고 간편하게 진행할 수 있어요.",
+          "sourceUrl": "https://apps.apple.com/kr/app/id681752345",
+          "observedAt": "2026-12-28T05:54:27.691Z",
+          "summary": {
+            "ko": "듀오를 접거나 펼친 상태에서 예약할 수 있도록 화면을 최적화했습니다.",
+            "en": "Trip.com optimizes booking for both folded and unfolded use on iPhone Duo."
+          },
+          "slug": "app-681752345"
+        },
+        {
+          "appStoreId": "311867728",
+          "kind": "existing",
+          "name": "네이버지도 - 장소의 발견과 예약, 내비게이션",
+          "supportVersion": "6.13.1",
+          "quote": "다양한 화면 크기에 대한 사용 최적화 (iPhone DUO 등)",
+          "sourceUrl": "https://apps.apple.com/kr/app/id311867728",
+          "observedAt": "2026-12-28T05:44:21.897Z",
+          "summary": {
+            "ko": "네이버 지도는 듀오를 포함한 다양한 화면 크기에 맞춰 사용 환경을 최적화했습니다.",
+            "en": "NAVER Map optimizes the app for different screen sizes, including iPhone Duo."
+          },
+          "slug": "app-311867728"
+        },
+        {
+          "appStoreId": "6738063154",
+          "kind": "existing",
+          "name": "네이버플러스 스토어",
+          "supportVersion": "2.10.10",
+          "quote": "iPhone Duo의 다양한 화면 상태에 맞춰 메뉴 위치와 화면 구성을 최적화했습니다.",
+          "sourceUrl": "https://apps.apple.com/kr/app/id6738063154",
+          "observedAt": "2026-12-28T05:49:35.850Z",
+          "summary": {
+            "ko": "듀오의 화면 상태에 따라 메뉴 위치와 화면 구성을 최적화했습니다.",
+            "en": "Menu placement and layout adapt to different iPhone Duo screen configurations."
+          },
+          "slug": "app-6738063154"
+        },
+        {
+          "appStoreId": "393499958",
+          "kind": "existing",
+          "name": "네이버 - NAVER",
+          "supportVersion": "12.25.0",
+          "quote": "아이폰 듀오에 최적화된 사용성을 제공해요.",
+          "sourceUrl": "https://apps.apple.com/kr/app/id393499958",
+          "observedAt": "2026-12-28T05:45:37.188Z",
+          "summary": {
+            "ko": "네이버가 듀오에 맞춰 앱 사용 환경을 최적화했습니다.",
+            "en": "NAVER says the app experience is optimized for iPhone Duo."
+          },
+          "slug": "app-393499958"
+        },
+        {
+          "appStoreId": "1535753817",
+          "kind": "new",
+          "name": "Pass-Ni Smart Login",
+          "supportVersion": "2.12",
+          "quote": "iPhone Duo 지원",
+          "sourceUrl": "https://apps.apple.com/kr/app/id1535753817",
+          "observedAt": "2026-12-28T05:42:01.539Z",
+          "summary": {
+            "ko": "공식 업데이트에서 아이폰 듀오 지원을 안내했습니다.",
+            "en": "The release notes confirm iPhone Duo support."
+          },
+          "slug": "app-1535753817"
+        },
+        {
+          "appStoreId": "6791346340",
+          "kind": "existing",
+          "name": "cyberWriter - Markdown Studio",
+          "supportVersion": "1.2.4",
+          "quote": "READY FOR IPHONE DUO",
+          "sourceUrl": "https://apps.apple.com/kr/app/id6791346340",
+          "observedAt": "2026-12-28T05:53:12.775Z",
+          "summary": {
+            "ko": "듀오를 접거나 펼쳐도 편집하던 위치를 유지하며 도구 막대가 화면 배치에 맞춰 이동합니다.",
+            "en": "On Duo, the editor keeps your place through a fold and the toolbar moves to the system sidebar."
+          },
+          "slug": "app-6791346340"
+        },
+        {
+          "appStoreId": "972387337",
+          "kind": "existing",
+          "name": "Scrivener",
+          "supportVersion": "1.3.2",
+          "quote": "Added full support for the iPhone Duo (including access to corkboard mode when the Duo is unfolded",
+          "sourceUrl": "https://apps.apple.com/kr/app/id972387337",
+          "observedAt": "2026-12-28T05:57:14.907Z",
+          "summary": {
+            "ko": "듀오를 펼치면 코르크보드 모드를 사용할 수 있습니다.",
+            "en": "Scrivener supports corkboard mode on the unfolded iPhone Duo."
+          },
+          "slug": "app-972387337"
+        },
+        {
+          "appStoreId": "1524540481",
+          "kind": "existing",
+          "name": "Widgy Widgets: Home/Lock/Watch",
+          "supportVersion": "27.1",
+          "quote": "iPhone Duo: Layouts adapt to both displays, the editor and preview split at the fold",
+          "sourceUrl": "https://apps.apple.com/kr/app/id1524540481",
+          "observedAt": "2026-12-28T05:41:20.704Z",
+          "summary": {
+            "ko": "듀오의 두 화면에 맞춰 배치가 바뀌고, 접히는 부분을 기준으로 편집기와 미리보기가 나뉩니다.",
+            "en": "Layouts adapt to both Duo displays, with the editor and preview on opposite sides of the fold."
+          },
+          "slug": "app-1524540481"
+        },
+        {
+          "appStoreId": "6807305133",
+          "kind": "new",
+          "name": "DOOD - 매일을 그림일기로",
+          "supportVersion": "1.261015.0",
+          "quote": "iPhone Duo를 펼치면 두들 옆에 캘린더가 함께 보여요.",
+          "sourceUrl": "https://apps.apple.com/kr/app/id6807305133",
+          "observedAt": "2026-12-28T05:42:26.003Z",
+          "summary": {
+            "ko": "듀오를 펼치면 그림과 달력을 나란히 표시합니다.",
+            "en": "Unfolding the Duo shows the drawing and calendar side by side."
+          },
+          "slug": "app-6807305133"
+        },
+        {
+          "appStoreId": "1113153706",
+          "kind": "existing",
+          "name": "Microsoft Teams",
+          "supportVersion": null,
+          "quote": "iOS용 Teams가 Liquid Glass 디자인과 iPhone Duo의 확장된 화면 환경으로 새롭게 단장했습니다.",
+          "sourceUrl": "https://apps.apple.com/kr/app/id1113153706",
+          "observedAt": "2026-12-28T05:38:36.731Z",
+          "summary": {
+            "ko": "앱 설명에서 듀오의 넓은 화면에 맞춰 Teams를 개편했다고 안내합니다.",
+            "en": "The app description says Teams was redesigned for the expanded display on iPhone Duo."
+          },
+          "slug": "app-1113153706"
+        },
+        {
+          "appStoreId": "6825376815",
+          "kind": "new",
+          "name": "파일룸",
+          "supportVersion": "1.0.1",
+          "quote": "iPhone Duo에서는 이미지, 동영상, 여러 문서가 화면 너비를 다 써요.",
+          "sourceUrl": "https://apps.apple.com/kr/app/id6825376815",
+          "observedAt": "2026-12-28T05:42:20.123Z",
+          "summary": {
+            "ko": "듀오에서 사진과 동영상, 여러 문서를 화면 너비에 맞춰 표시합니다.",
+            "en": "Images, video and documents can use the full width of the Duo display."
+          },
+          "slug": "app-6825376815"
+        },
+        {
+          "appStoreId": "6760173601",
+          "kind": "new",
+          "name": "Meta Muse",
+          "supportVersion": "13.1",
+          "quote": "This update adds support for iPhone Duo",
+          "sourceUrl": "https://apps.apple.com/kr/app/id6760173601",
+          "observedAt": "2026-12-28T05:41:40.546Z",
+          "summary": {
+            "ko": "공식 업데이트에서 아이폰 듀오 지원을 안내했습니다.",
+            "en": "The release notes confirm iPhone Duo support."
+          },
+          "slug": "app-6760173601"
+        },
+        {
+          "appStoreId": "6836708665",
+          "kind": "new",
+          "name": "Koko - AI Art & Friends",
+          "supportVersion": "1.1.1",
+          "quote": "Optimized for iPhone Duo",
+          "sourceUrl": "https://apps.apple.com/kr/app/id6836708665",
+          "observedAt": "2026-12-28T05:42:16.487Z",
+          "summary": {
+            "ko": "듀오에 맞게 앱을 최적화했습니다.",
+            "en": "The app is optimized for iPhone Duo."
+          },
+          "slug": "app-6836708665"
+        },
+        {
+          "appStoreId": "414834813",
+          "kind": "existing",
+          "name": "Pocket Casts: Podcast Player",
+          "supportVersion": null,
+          "quote": "fold the iPhone Duo, the player switches back to the standard layout",
+          "sourceUrl": "https://support.pocketcasts.com/knowledge-base/playing-episodes-and-managing-your-queue/",
+          "observedAt": "2026-12-28T05:54:20.926Z",
+          "summary": {
+            "ko": "iOS 27.1 이상에서 듀오를 펼쳐 창이 충분히 넓어지면 재생 화면과 탭이 나란히 표시되고, 접으면 기본 배치로 돌아갑니다.",
+            "en": "On iOS 27.1 or later, a wide window on the unfolded Duo shows the player and tabs side by side. Folding restores the standard layout."
+          },
+          "slug": "app-414834813"
+        },
+        {
+          "appStoreId": "1009747025",
+          "kind": "existing",
+          "name": "zFuse - 플레이어",
+          "supportVersion": "1.12.134",
+          "quote": "iOS 27 및 iPhone Duo를 지원합니다. 내부 화면과 외부 화면 간 전환, 가로 모드 재생 및 분할 화면 레이아웃을 개선했습니다.",
+          "sourceUrl": "https://apps.apple.com/kr/app/id1009747025",
+          "observedAt": "2026-12-28T05:37:55.007Z",
+          "summary": {
+            "ko": "듀오의 안팎 화면 전환과 가로 재생, 분할 화면 배치를 개선했습니다.",
+            "en": "The update improves switching between Duo displays, landscape playback and split-screen layouts."
+          },
+          "slug": "app-1009747025"
+        },
+        {
+          "appStoreId": "415597317",
+          "kind": "existing",
+          "name": "멜론(Melon)",
+          "supportVersion": "6.28.0",
+          "quote": "iPhone Duo에 대응하는 화면이 적용되었습니다.",
+          "sourceUrl": "https://apps.apple.com/kr/app/id415597317",
+          "observedAt": "2026-12-28T05:46:08.461Z",
+          "summary": {
+            "ko": "듀오에 맞춘 화면을 적용했습니다.",
+            "en": "Melon now provides a layout for iPhone Duo."
+          },
+          "slug": "app-415597317"
+        },
+        {
+          "appStoreId": "313904711",
+          "kind": "existing",
+          "name": "PressReader: 뉴스 및 잡지",
+          "supportVersion": "8.5",
+          "quote": "iPhone Duo 기본 지원: 이제 PressReader가 모든 자세에서 외부 및 내부 화면을 기본 지원하며",
+          "sourceUrl": "https://apps.apple.com/kr/app/id313904711",
+          "observedAt": "2026-12-28T05:44:24.105Z",
+          "summary": {
+            "ko": "듀오의 외부 화면과 내부 화면을 모두 기본 지원합니다.",
+            "en": "PressReader supports both the outer and inner displays on iPhone Duo."
+          },
+          "slug": "app-313904711"
+        },
+        {
+          "appStoreId": "511852665",
+          "kind": "existing",
+          "name": "갓피플성경 - 말씀과 기도",
+          "supportVersion": "28.12",
+          "quote": "아이폰 듀오를 펼치고 접거나 돌려도 목차·검색·더보기 같은 창과 버튼이 가려지거나 어긋나지 않게 맞췄어요.",
+          "sourceUrl": "https://apps.apple.com/kr/app/id511852665",
+          "observedAt": "2026-12-28T05:47:05.741Z",
+          "summary": {
+            "ko": "듀오를 접거나 펼치고 돌릴 때 목차와 검색 창, 버튼이 가려지지 않도록 배치를 조정했습니다.",
+            "en": "Menus, search panels and buttons stay visible as the Duo folds, unfolds or rotates."
+          },
+          "slug": "app-511852665"
+        },
+        {
+          "appStoreId": "1585702412",
+          "kind": "existing",
+          "name": "Vidimote for Safari",
+          "supportVersion": "1.9",
+          "quote": "This version adds iPhone Duo support",
+          "sourceUrl": "https://apps.apple.com/kr/app/id1585702412",
+          "observedAt": "2026-12-28T05:42:10.697Z",
+          "summary": {
+            "ko": "공식 업데이트에서 아이폰 듀오 지원을 안내했습니다.",
+            "en": "The release notes confirm iPhone Duo support."
+          },
+          "slug": "app-1585702412"
+        },
+        {
+          "appStoreId": "414417836",
+          "kind": "new",
+          "name": "Drum School",
+          "supportVersion": "2026.12",
+          "quote": "iPad와 iPhone Duo에서 더 큰 드럼 세트를 보고",
+          "sourceUrl": "https://apps.apple.com/kr/app/id414417836",
+          "observedAt": "2026-12-28T05:42:25.373Z",
+          "summary": {
+            "ko": "듀오에서 더 큰 드럼 세트를 볼 수 있습니다.",
+            "en": "The Duo display can show a larger drum kit."
+          },
+          "slug": "app-414417836"
+        },
+        {
+          "appStoreId": "6755921847",
+          "kind": "existing",
+          "name": "Yueyu - 음악 용어 사전",
+          "supportVersion": "1.4",
+          "quote": "iPhone Duo를 지원합니다.",
+          "sourceUrl": "https://apps.apple.com/kr/app/id6755921847",
+          "observedAt": "2026-12-28T05:51:13.298Z",
+          "summary": {
+            "ko": "공식 업데이트에서 아이폰 듀오 지원을 안내했습니다.",
+            "en": "The release notes confirm iPhone Duo support."
+          },
+          "slug": "app-6755921847"
+        },
+        {
+          "appStoreId": "1164801111",
+          "kind": "existing",
+          "name": "AutoSleep - Watch를 이용한 수면 분석",
+          "supportVersion": "7.0",
+          "quote": "iPhone Duo: 큰 내부 디스플레이에 맞춰 모든 화면을 새로 디자인했습니다.",
+          "sourceUrl": "https://apps.apple.com/kr/app/id1164801111",
+          "observedAt": "2026-12-28T05:39:03.642Z",
+          "summary": {
+            "ko": "듀오 내부 화면에 맞춰 수면 그래프를 넓히고 여러 타일을 나란히 배치했습니다.",
+            "en": "The larger inner display shows wider sleep graphs and more tiles side by side."
+          },
+          "slug": "app-1164801111"
+        },
+        {
+          "appStoreId": "6456176249",
+          "kind": "existing",
+          "name": "Bevel: AI Health Coach",
+          "supportVersion": "3.3.3",
+          "quote": "Added side-by-side layouts for iPhone Duo. When unfolded, Home, score pages, Fitness, the training calendar, Bio, Timeline, Bevel Intelligence, and more show two panes.",
+          "sourceUrl": "https://apps.apple.com/kr/app/id6456176249",
+          "observedAt": "2026-12-28T05:48:35.976Z",
+          "summary": {
+            "ko": "듀오를 펼치면 홈, 점수, 피트니스, 운동 일정 등을 두 칸으로 표시합니다.",
+            "en": "Unfolding the Duo shows two panes on Home, score pages, Fitness and the training calendar."
+          },
+          "slug": "app-6456176249"
+        },
+        {
+          "appStoreId": "766098740",
+          "kind": "existing",
+          "name": "PushFit Pro",
+          "supportVersion": "3.0.4",
+          "quote": "iPhone Duo에 맞췄습니다. 접었을 때는 모든 화면이 세로 막대 옆에 꼭 맞습니다.",
+          "sourceUrl": "https://apps.apple.com/kr/app/id766098740",
+          "observedAt": "2026-12-28T05:56:15.204Z",
+          "summary": {
+            "ko": "듀오를 펼치면 운동 링과 타이머·기록을 화면 양쪽에 나눠 표시합니다.",
+            "en": "Unfolding the Duo puts the workout ring on one side and the timer and history on the other."
+          },
+          "slug": "app-766098740"
+        },
+        {
+          "appStoreId": "529443604",
+          "kind": "existing",
+          "name": "스노어랩 : 내 코골이 녹음하기 (SnoreLab)",
+          "supportVersion": "6.6",
+          "quote": "iPhone Duo 지원이 더욱 개선되었으며",
+          "sourceUrl": "https://apps.apple.com/kr/app/id529443604",
+          "observedAt": "2026-12-28T05:47:14.689Z",
+          "summary": {
+            "ko": "개발사는 듀오 지원을 개선했다고 밝혔습니다. 구체적인 변경 화면은 명시하지 않았습니다.",
+            "en": "The release notes confirm improved iPhone Duo support without identifying specific screen changes."
+          },
+          "slug": "app-529443604"
+        },
+        {
+          "appStoreId": "673980122",
+          "kind": "existing",
+          "name": "SnoreClock - 코를 고시나요?",
+          "supportVersion": "5.1.0",
+          "quote": "iPhone Duo 지원",
+          "sourceUrl": "https://apps.apple.com/kr/app/id673980122",
+          "observedAt": "2026-12-28T05:49:42.109Z",
+          "summary": {
+            "ko": "공식 업데이트에서 아이폰 듀오 지원을 안내했습니다.",
+            "en": "The release notes confirm iPhone Duo support."
+          },
+          "slug": "app-673980122"
+        },
+        {
+          "appStoreId": "1056415219",
+          "kind": "existing",
+          "name": "순산해요",
+          "supportVersion": "3.0",
+          "quote": "iPhone Duo 및 iOS 27 최적화",
+          "sourceUrl": "https://apps.apple.com/kr/app/id1056415219",
+          "observedAt": "2026-12-28T05:38:15.614Z",
+          "summary": {
+            "ko": "듀오와 iOS 27에 맞게 앱을 최적화했습니다.",
+            "en": "The app is optimized for iPhone Duo and iOS 27."
+          },
+          "slug": "app-1056415219"
+        },
+        {
+          "appStoreId": "1175807581",
+          "kind": "existing",
+          "name": "주기 타이머+",
+          "supportVersion": "4.9",
+          "quote": "iPhone Duo 지원!",
+          "sourceUrl": "https://apps.apple.com/kr/app/id1175807581",
+          "observedAt": "2026-12-28T05:39:03.675Z",
+          "summary": {
+            "ko": "공식 업데이트에서 아이폰 듀오 지원을 안내했습니다.",
+            "en": "The release notes confirm iPhone Duo support."
+          },
+          "slug": "app-1175807581"
+        },
+        {
+          "appStoreId": "333195169",
+          "kind": "existing",
+          "name": "MD on Call",
+          "supportVersion": "7.3.1",
+          "quote": "Added support for iPhone Duo",
+          "sourceUrl": "https://apps.apple.com/kr/app/id333195169",
+          "observedAt": "2026-12-28T05:44:37.814Z",
+          "summary": {
+            "ko": "공식 업데이트에서 아이폰 듀오 지원을 안내했습니다.",
+            "en": "The release notes confirm iPhone Duo support."
+          },
+          "slug": "app-333195169"
+        },
+        {
+          "appStoreId": "6776093631",
+          "kind": "new",
+          "name": "잇푸쿠: 흡연 기록·담배 카운터",
+          "supportVersion": null,
+          "quote": "iPhone Duo(접힘·펼침)와 Apple Watch 기록 지원",
+          "sourceUrl": "https://apps.apple.com/kr/app/id6776093631",
+          "observedAt": "2026-12-28T05:43:02.552Z",
+          "summary": {
+            "ko": "앱 설명에 따르면 듀오를 접거나 펼친 채 기록할 수 있습니다.",
+            "en": "The description confirms logging with the Duo folded or unfolded."
+          },
+          "slug": "app-6776093631"
+        },
+        {
+          "appStoreId": "6828269621",
+          "kind": "existing",
+          "name": "Enlevel Dungeon",
+          "supportVersion": "2.0.1",
+          "quote": "접은 iPhone Duo 에서 게임 화면이 더 크게 보입니다",
+          "sourceUrl": "https://apps.apple.com/kr/app/id6828269621",
+          "observedAt": "2026-12-28T05:55:24.271Z",
+          "summary": {
+            "ko": "듀오를 접고 사용할 때 게임 화면이 더 크게 표시됩니다.",
+            "en": "The game uses more screen space when iPhone Duo is folded."
+          },
+          "slug": "app-6828269621"
+        },
+        {
+          "appStoreId": "6836256795",
+          "kind": "existing",
+          "name": "Floaty",
+          "supportVersion": null,
+          "quote": "iPhone Duo의 접은 화면에서도 Safari를 오른쪽 끝까지 넓게 쓰세요.",
+          "sourceUrl": "https://apps.apple.com/kr/app/id6836256795",
+          "observedAt": "2026-12-28T05:55:49.367Z",
+          "summary": {
+            "ko": "앱 설명에 따르면 듀오를 접은 상태에서 Safari 화면을 오른쪽 가장자리까지 넓힐 수 있습니다.",
+            "en": "The app description says Safari can extend to the right edge of the folded Duo display."
+          },
+          "slug": "app-6836256795"
+        },
+        {
+          "appStoreId": "581258186",
+          "kind": "new",
+          "name": "Hue Disco",
+          "supportVersion": "4.2",
+          "quote": "iPhone Duo support: on the folded screen, the tabs sit in the side column, next to the status bar",
+          "sourceUrl": "https://apps.apple.com/kr/app/id581258186",
+          "observedAt": "2026-12-28T05:43:08.958Z",
+          "summary": {
+            "ko": "듀오를 접으면 상태 막대 옆 열에 탭이 표시됩니다.",
+            "en": "On the folded Duo, tabs appear in a side column next to the status bar."
+          },
+          "slug": "app-581258186"
+        },
+        {
+          "appStoreId": "1606356401",
+          "kind": "existing",
+          "name": "젠레스 존 제로",
+          "supportVersion": "3.3.1",
+          "quote": "〈젠레스 존 제로〉는 현재 iPhone Duo 기종에 대한 호환성을 지원합니다.",
+          "sourceUrl": "https://zenless.hoyoverse.com/ko-kr/news/167249",
+          "observedAt": "2026-12-28T05:48:48.049Z",
+          "summary": {
+            "ko": "개발사는 3.3.1 버전에서 듀오 호환 기능을 사용할 수 있다고 안내했습니다.",
+            "en": "The developer confirms iPhone Duo support in version 3.3.1."
+          },
+          "slug": "app-1606356401"
+        },
+        {
+          "appStoreId": "6738703497",
+          "kind": "existing",
+          "name": "BALL x PIT",
+          "supportVersion": "1.16",
+          "quote": "iPhone Duo 지원이 추가되었습니다!",
+          "sourceUrl": "https://apps.apple.com/kr/app/id6738703497",
+          "observedAt": "2026-12-28T05:49:38.684Z",
+          "summary": {
+            "ko": "공식 업데이트에서 아이폰 듀오 지원을 안내했습니다.",
+            "en": "The release notes confirm iPhone Duo support."
+          },
+          "slug": "app-6738703497"
+        },
+        {
+          "appStoreId": "412366083",
+          "kind": "existing",
+          "name": "CameraVision",
+          "supportVersion": "3.0.0",
+          "quote": "Support for iPhone Duo",
+          "sourceUrl": "https://apps.apple.com/kr/app/id412366083",
+          "observedAt": "2026-12-28T05:46:06.134Z",
+          "summary": {
+            "ko": "공식 업데이트에서 아이폰 듀오 지원을 안내했습니다.",
+            "en": "The release notes confirm iPhone Duo support."
+          },
+          "slug": "app-412366083"
+        },
+        {
+          "appStoreId": "793232740",
+          "kind": "existing",
+          "name": "Cadrage Director's Viewfinder",
+          "supportVersion": "6.1.5",
+          "quote": "iPhone Duo 지원 추가",
+          "sourceUrl": "https://apps.apple.com/kr/app/id793232740",
+          "observedAt": "2026-12-28T05:56:17.510Z",
+          "summary": {
+            "ko": "공식 업데이트에서 아이폰 듀오 지원을 안내했습니다.",
+            "en": "The release notes confirm iPhone Duo support."
+          },
+          "slug": "app-793232740"
+        },
+        {
+          "appStoreId": "685784609",
+          "kind": "existing",
+          "name": "HashPhotos",
+          "supportVersion": "6.7.6",
+          "quote": "iPhone Duo 지원 개선",
+          "sourceUrl": "https://apps.apple.com/kr/app/id685784609",
+          "observedAt": "2026-12-28T05:56:05.339Z",
+          "summary": {
+            "ko": "업데이트에서 듀오 지원을 개선했다고 안내했습니다. 변경된 기능은 구체적으로 밝히지 않았습니다.",
+            "en": "The notes confirm improved iPhone Duo support without specifying which features changed."
+          },
+          "slug": "app-685784609"
+        },
+        {
+          "appStoreId": "625740630",
+          "kind": "existing",
+          "name": "Hairtechapp - Cutting Diagrams",
+          "supportVersion": "11.1.3",
+          "quote": "iPhone Duo에서 시작 화면, 내 컬렉션, 도안(다이어그램) 라이브러리의 레이아웃을 개선했습니다.",
+          "sourceUrl": "https://apps.apple.com/kr/app/id625740630",
+          "observedAt": "2026-12-28T05:48:04.521Z",
+          "summary": {
+            "ko": "듀오에서 시작 화면과 내 컬렉션, 도안 라이브러리의 배치를 개선했습니다.",
+            "en": "The update adjusts the start screen, My Collection and diagram library layouts on iPhone Duo."
+          },
+          "slug": "app-625740630"
+        },
+        {
+          "appStoreId": "1422751774",
+          "kind": "existing",
+          "name": "타다 - 프리미엄 택시 예약, 공항 의전 카시트 웨딩카",
+          "supportVersion": null,
+          "quote": "내부와 외부 디스플레이를 모두 갖춘 iPhone Duo를 최대한 활용할 수 있도록, 에디터가 발견한 몇 가지 앱을 소개합니다.",
+          "sourceUrl": "https://apps.apple.com/kr/story/id6820646846",
+          "observedAt": "2026-12-28T05:57:44.243Z",
+          "summary": {
+            "ko": "Apple은 듀오의 내부와 외부 화면을 활용하는 앱을 소개하는 한국 App Store 기획전에 이 앱을 선정했습니다. 지원 버전은 명시하지 않았습니다.",
+            "en": "Apple featured this app in its Korean App Store collection for the inner and outer displays of iPhone Duo. The collection does not specify a version."
+          },
+          "slug": "app-1422751774"
+        },
+        {
+          "appStoreId": "400101401",
+          "kind": "existing",
+          "name": "TVING",
+          "supportVersion": null,
+          "quote": "내부와 외부 디스플레이를 모두 갖춘 iPhone Duo를 최대한 활용할 수 있도록, 에디터가 발견한 몇 가지 앱을 소개합니다.",
+          "sourceUrl": "https://apps.apple.com/kr/story/id6820646846",
+          "observedAt": "2026-12-28T05:57:44.243Z",
+          "summary": {
+            "ko": "Apple은 듀오의 내부와 외부 화면을 활용하는 앱을 소개하는 한국 App Store 기획전에 이 앱을 선정했습니다. 지원 버전은 명시하지 않았습니다.",
+            "en": "Apple featured this app in its Korean App Store collection for the inner and outer displays of iPhone Duo. The collection does not specify a version."
+          },
+          "slug": "app-400101401"
+        },
+        {
+          "appStoreId": "1213788923",
+          "kind": "existing",
+          "name": "밀리의서재",
+          "supportVersion": null,
+          "quote": "내부와 외부 디스플레이를 모두 갖춘 iPhone Duo를 최대한 활용할 수 있도록, 에디터가 발견한 몇 가지 앱을 소개합니다.",
+          "sourceUrl": "https://apps.apple.com/kr/story/id6820646846",
+          "observedAt": "2026-12-28T05:57:44.243Z",
+          "summary": {
+            "ko": "Apple은 듀오의 내부와 외부 화면을 활용하는 앱을 소개하는 한국 App Store 기획전에 이 앱을 선정했습니다. 지원 버전은 명시하지 않았습니다.",
+            "en": "Apple featured this app in its Korean App Store collection for the inner and outer displays of iPhone Duo. The collection does not specify a version."
+          },
+          "slug": "app-1213788923"
+        },
+        {
+          "appStoreId": "365494029",
+          "kind": "existing",
+          "name": "다음 - Daum",
+          "supportVersion": null,
+          "quote": "내부와 외부 디스플레이를 모두 갖춘 iPhone Duo를 최대한 활용할 수 있도록, 에디터가 발견한 몇 가지 앱을 소개합니다.",
+          "sourceUrl": "https://apps.apple.com/kr/story/id6820646846",
+          "observedAt": "2026-12-28T05:57:44.243Z",
+          "summary": {
+            "ko": "Apple은 듀오의 내부와 외부 화면을 활용하는 앱을 소개하는 한국 App Store 기획전에 이 앱을 선정했습니다. 지원 버전은 명시하지 않았습니다.",
+            "en": "Apple featured this app in its Korean App Store collection for the inner and outer displays of iPhone Duo. The collection does not specify a version."
+          },
+          "slug": "app-365494029"
+        },
+        {
+          "appStoreId": "1147874819",
+          "kind": "existing",
+          "name": "네이버 파파고 - AI 통번역",
+          "supportVersion": null,
+          "quote": "내부와 외부 디스플레이를 모두 갖춘 iPhone Duo를 최대한 활용할 수 있도록, 에디터가 발견한 몇 가지 앱을 소개합니다.",
+          "sourceUrl": "https://apps.apple.com/kr/story/id6820646846",
+          "observedAt": "2026-12-28T05:57:44.243Z",
+          "summary": {
+            "ko": "Apple은 듀오의 내부와 외부 화면을 활용하는 앱을 소개하는 한국 App Store 기획전에 이 앱을 선정했습니다. 지원 버전은 명시하지 않았습니다.",
+            "en": "Apple featured this app in its Korean App Store collection for the inner and outer displays of iPhone Duo. The collection does not specify a version."
+          },
+          "slug": "app-1147874819"
+        },
+        {
+          "appStoreId": "338813698",
+          "kind": "existing",
+          "name": "만화 웹툰 웹소설 도서는 리디",
+          "supportVersion": null,
+          "quote": "내부와 외부 디스플레이를 모두 갖춘 iPhone Duo를 최대한 활용할 수 있도록, 에디터가 발견한 몇 가지 앱을 소개합니다.",
+          "sourceUrl": "https://apps.apple.com/kr/story/id6820646846",
+          "observedAt": "2026-12-28T05:57:44.243Z",
+          "summary": {
+            "ko": "Apple은 듀오의 내부와 외부 화면을 활용하는 앱을 소개하는 한국 App Store 기획전에 이 앱을 선정했습니다. 지원 버전은 명시하지 않았습니다.",
+            "en": "Apple featured this app in its Korean App Store collection for the inner and outer displays of iPhone Duo. The collection does not specify a version."
+          },
+          "slug": "app-338813698"
+        },
+        {
+          "appStoreId": "420615104",
+          "kind": "existing",
+          "name": "네이버 카페 – Naver Cafe",
+          "supportVersion": null,
+          "quote": "내부와 외부 디스플레이를 모두 갖춘 iPhone Duo를 최대한 활용할 수 있도록, 에디터가 발견한 몇 가지 앱을 소개합니다.",
+          "sourceUrl": "https://apps.apple.com/kr/story/id6820646846",
+          "observedAt": "2026-12-28T05:57:44.243Z",
+          "summary": {
+            "ko": "Apple은 듀오의 내부와 외부 화면을 활용하는 앱을 소개하는 한국 App Store 기획전에 이 앱을 선정했습니다. 지원 버전은 명시하지 않았습니다.",
+            "en": "Apple featured this app in its Korean App Store collection for the inner and outer displays of iPhone Duo. The collection does not specify a version."
+          },
+          "slug": "app-420615104"
+        },
+        {
+          "appStoreId": "1015882004",
+          "kind": "existing",
+          "name": "스텝업 365 영어회화패턴",
+          "supportVersion": "2.0.0",
+          "quote": "iPhone Duo 화면 최적화",
+          "sourceUrl": "https://apps.apple.com/kr/app/id1015882004",
+          "observedAt": "2026-12-28T05:37:57.211Z",
+          "summary": {
+            "ko": "듀오 화면에 맞게 표시를 최적화했습니다.",
+            "en": "The update optimizes the display for iPhone Duo."
+          },
+          "slug": "app-1015882004"
+        },
+        {
+          "appStoreId": "333202454",
+          "kind": "existing",
+          "name": "엣센스 서한서 사전 - EsCoEs DIC",
+          "supportVersion": null,
+          "quote": "iPhone, iPhone Duo, iPad 화면에 맞춘 배치",
+          "sourceUrl": "https://apps.apple.com/kr/app/id333202454",
+          "observedAt": "2026-12-28T05:44:38.238Z",
+          "summary": {
+            "ko": "앱 설명에서 듀오 화면에 맞춘 배치를 안내합니다.",
+            "en": "The app description specifies a layout tailored to the iPhone Duo display."
+          },
+          "slug": "app-333202454"
+        },
+        {
+          "appStoreId": "378730210",
+          "kind": "existing",
+          "name": "도사폰 (만세력 역학도구)",
+          "supportVersion": "30.9",
+          "quote": "가로모드/세로모드/아이폰듀오/아이패드 화면적용",
+          "sourceUrl": "https://apps.apple.com/kr/app/id378730210",
+          "observedAt": "2026-12-28T05:45:28.761Z",
+          "summary": {
+            "ko": "업데이트 내역에 듀오 화면에 맞춘 변경이 명시돼 있습니다.",
+            "en": "The release notes list screen adaptations for iPhone Duo."
+          },
+          "slug": "app-378730210"
+        },
+        {
+          "appStoreId": "6770823399",
+          "kind": "existing",
+          "name": "Vion",
+          "supportVersion": "2.0",
+          "quote": "support for iPhone Duo",
+          "sourceUrl": "https://apps.apple.com/kr/app/id6770823399",
+          "observedAt": "2026-12-28T05:52:20.544Z",
+          "summary": {
+            "ko": "공식 업데이트에서 아이폰 듀오 지원을 안내했습니다.",
+            "en": "The release notes confirm iPhone Duo support."
+          },
+          "slug": "app-6770823399"
+        },
+        {
+          "appStoreId": "6636468891",
+          "kind": "new",
+          "name": "InstantTranslator: AI 번역",
+          "supportVersion": "2.0.7",
+          "quote": "iPhone Duo를 완벽하게 지원합니다",
+          "sourceUrl": "https://apps.apple.com/kr/app/id6636468891",
+          "observedAt": "2026-12-28T05:42:18.067Z",
+          "summary": {
+            "ko": "공식 업데이트에서 아이폰 듀오 지원을 안내했습니다.",
+            "en": "The release notes confirm iPhone Duo support."
+          },
+          "slug": "app-6636468891"
+        },
+        {
+          "appStoreId": "6472636728",
+          "kind": "new",
+          "name": "七政四餘排盤",
+          "supportVersion": "7.5",
+          "quote": "適配iPhone Duo",
+          "sourceUrl": "https://apps.apple.com/kr/app/id6472636728",
+          "observedAt": "2026-12-28T05:42:18.493Z",
+          "summary": {
+            "ko": "업데이트에서 듀오에 맞게 앱을 조정했다고 안내합니다.",
+            "en": "The release notes confirm adaptation for iPhone Duo."
+          },
+          "slug": "app-6472636728"
+        },
+        {
+          "appStoreId": "926415425",
+          "kind": "new",
+          "name": "ZTL",
+          "supportVersion": "2.1.3",
+          "quote": "iPhone Duo 지원",
+          "sourceUrl": "https://apps.apple.com/kr/app/id926415425",
+          "observedAt": "2026-12-28T05:42:24.397Z",
+          "summary": {
+            "ko": "공식 업데이트에서 아이폰 듀오 지원을 안내했습니다.",
+            "en": "The release notes confirm iPhone Duo support."
+          },
+          "slug": "app-926415425"
+        }
+      ]
+    },
+    {
       "date": "2026-11-23",
       "totals": {
         "published": 1745,
@@ -38,12 +1167,7 @@
             "ko": "라이브러리와 플레이어, 알람과 캘린더처럼 두 가지 정보를 펼친 화면에 함께 놓는 앱이 이번에도 가장 많았어요. 칵테일 레시피 앱은 iPad와 같은 여러 열 배치를 안쪽 화면에 그대로 가져왔어요.",
             "en": "Again the most common pattern places two kinds of information together on the unfolded display — a library and player, or alarms and a calendar. The cocktail recipe app brings its iPad-style multi-column layout to the inner display."
           },
-          "apps": [
-            "6809787936",
-            "6502886443",
-            "6822681002",
-            "6744274650"
-          ]
+          "apps": ["6809787936", "6502886443", "6822681002", "6744274650"]
         },
         {
           "heading": {
@@ -54,12 +1178,7 @@
             "ko": "닫힘·열림·책·텐트처럼 접힘 상태를 구분해 화면을 바꾸는 앱이에요. 포커 타이머는 반쯤 펼치면 한쪽에 시계, 다른 쪽에 컨트롤을 두고 접히는 부분에는 아무것도 표시하지 않는다고 밝혀, 힌지를 피한 배치까지 확인할 수 있어요.",
             "en": "These apps change their screens for each state — closed, open, book or tent. The poker timer states that when half-open it shows the clock on one side and controls on the other, with nothing on the fold itself."
           },
-          "apps": [
-            "325307477",
-            "6828963028",
-            "6768040383",
-            "6821991160"
-          ]
+          "apps": ["325307477", "6828963028", "6768040383", "6821991160"]
         },
         {
           "heading": {
@@ -70,10 +1189,7 @@
             "ko": "화면 너비에 맞춰 목록을 조정하거나 펼친 상태의 전체 화면만 먼저 지원하는 경우예요. 원격 플레이 앱은 접은 상태 지원을 다음 업데이트로 미룬다고 직접 밝혔어요. 이처럼 범위가 정해진 지원은 요약에도 그 범위를 그대로 적었어요.",
             "en": "These apps adapt lists to the display width, or support only the unfolded full-screen mode for now. The remote-play app says folded-state support will come in a later update; we kept that scope in its summary."
           },
-          "apps": [
-            "1488937601",
-            "6738534883"
-          ]
+          "apps": ["1488937601", "6738534883"]
         },
         {
           "heading": {
@@ -84,12 +1200,7 @@
             "ko": "“iOS 27 및 iPhone Duo 지원”, “Improved support for iPhone Duo”처럼 한 줄로 안내한 경우예요. 공식 문구이므로 지원 확인으로 분류했지만 구체적인 화면 변화는 원문에 없어요.",
             "en": "Here a single line — such as “iOS 27 and iPhone Duo support” or “Improved support for iPhone Duo” — is all the official text says. We classify these as confirmed, but the original wording does not describe specific screen changes."
           },
-          "apps": [
-            "453571750",
-            "6769314786",
-            "854618029",
-            "1043729482"
-          ]
+          "apps": ["453571750", "6769314786", "854618029", "1043729482"]
         }
       ],
       "notCounted": [
@@ -341,12 +1452,7 @@
             "ko": "펼친 안쪽 화면을 두 영역으로 나눠 쓰는 방식이에요. 악보와 건반, 지도와 운영 화면처럼 함께 봐야 하는 정보를 한 화면에 놓아요. 공식 문구가 어떤 정보를 나란히 두는지까지 적고 있어 지원 범위를 비교적 구체적으로 알 수 있어요.",
             "en": "These apps split the inner display into two areas, placing information you use together — a staff and keyboard, or a map and operations view — on one screen. The official wording names what sits side by side, so the scope of support is relatively specific."
           },
-          "apps": [
-            "284444548",
-            "6766557247",
-            "1236657805",
-            "6832929779"
-          ]
+          "apps": ["284444548", "6766557247", "1236657805", "6832929779"]
         },
         {
           "heading": {
@@ -357,12 +1463,7 @@
             "ko": "넓어진 화면을 여백 없이 쓰는 방식이에요. 게임·전광판·글 읽기처럼 화면 크기가 곧 사용감인 앱에서 많이 보여요. 다만 접은 바깥 화면이나 반쯤 접은 상태에 대한 설명은 없는 경우가 많아요.",
             "en": "These apps use the wider display without empty margins — common for games, LED banners and reading, where screen size is the experience. Most do not describe the folded outer display or half-folded postures."
           },
-          "apps": [
-            "6790010650",
-            "289468215",
-            "6779939767",
-            "1502367642"
-          ]
+          "apps": ["6790010650", "289468215", "6779939767", "1502367642"]
         },
         {
           "heading": {
@@ -373,11 +1474,7 @@
             "ko": "힌지 각도나 기기를 세운 자세에 반응하는 방식이에요. 책처럼 세우면 휴식, 평평하게 눕히면 다음 세트가 시작되는 운동 앱처럼 듀오만의 동작을 기능으로 쓰는 사례예요.",
             "en": "These apps respond to the hinge angle or how the device stands — for example a workout app that rests when stood like a book and starts the next set when laid flat. They turn Duo-specific postures into features."
           },
-          "apps": [
-            "775737172",
-            "6807421454",
-            "6444718902"
-          ]
+          "apps": ["775737172", "6807421454", "6444718902"]
         },
         {
           "heading": {

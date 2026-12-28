@@ -2,7 +2,7 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import { ArrowUpRight } from 'lucide-react';
 import { ClickableCard } from '@/components/ui/surfaces';
 import type { DirectoryApp, Locale } from '@/lib/directory/types';
-import { appContent } from '@/lib/directory/content';
+import { appContent, hasGenericSummary, readerCheck } from '@/lib/directory/content';
 import { AppIcon } from '@/components/app-icon';
 import { StatusBadge } from '@/components/status-badge';
 import { AppStoreBadge } from '@/components/app-store-badge';
@@ -19,6 +19,10 @@ export async function AppCard({
   const c = await getTranslations('Categories');
   const format = await getFormatter();
   const content = appContent(app, locale);
+  const check = readerCheck(app, locale, content.summary);
+  const version =
+    !app.fictional && hasGenericSummary(app, content.summary) ? app.currentVersion : null;
+  const preview = check?.question ?? (version ? t('storeVersion', { version }) : null);
   return (
     <ClickableCard
       padding={5}
@@ -52,11 +56,11 @@ export async function AppCard({
       </div>
       <p
         className="app-summary text-muted-foreground"
-        lang={content.original ? app.originalLocale : locale}
+        lang={!preview && content.original ? app.originalLocale : locale}
       >
-        {content.summary ?? t('noSummary')}
+        {preview ?? content.summary ?? t('noSummary')}
       </p>
-      {content.original && (
+      {!preview && content.original && (
         <span className="mt-2 text-xs font-normal text-muted-foreground">{t('original')}</span>
       )}
       <div className="app-card-status">

@@ -8,6 +8,7 @@ type SeoCopy = {
   submit: PageCopy;
   privacy: PageCopy;
   about: PageCopy;
+  guide: PageCopy;
   reports: PageCopy;
   fixtureDescription: string;
   appTitle: string;
@@ -52,10 +53,15 @@ export const seoConfig = {
         description:
           'Is Duo Ready?를 누가 운영하는지, 어떤 공식 자료로 아이폰 듀오 앱 지원을 확인하는지, 무엇을 하지 않는지 안내합니다.',
       },
+      guide: {
+        title: '사용 장면별 아이폰 듀오 앱 비교',
+        description:
+          '앱 16개의 공식 자료를 바탕으로 사진 확인, 목록 탐색, 편집 등 8가지 작업에서 듀오를 접고 펼칠 때 달라지는 점을 비교합니다.',
+      },
       reports: {
         title: '갱신 리포트',
         description:
-          '한국 앱스토어 자료를 다시 확인할 때마다 새로 아이폰 듀오 지원이 확인된 앱과 근거, 확인 범위를 정리합니다.',
+          '한국 앱스토어의 아이폰 듀오 지원 사례와 판단 근거를 날짜별로 분석하고 앱별 최근 변경으로 연결합니다.',
       },
       fixtureDescription:
         '아이폰 듀오 앱 지원 현황의 개발용 미리보기입니다. 표시된 앱과 지원 상태는 가상 예시입니다.',
@@ -99,10 +105,15 @@ export const seoConfig = {
         description:
           'Who runs Is Duo Ready?, which official sources we use to confirm iPhone Duo app support, and what we do not do.',
       },
+      guide: {
+        title: 'Compare iPhone Duo apps by task',
+        description:
+          'Compare 16 apps across eight tasks, from reviewing photos to editing text. See what official notes say about folding and what to try on your Duo.',
+      },
       reports: {
         title: 'Update reports',
         description:
-          'Each time we recheck South Korea App Store sources, we summarize newly confirmed iPhone Duo apps, their evidence and what we checked.',
+          'Read selected analyses of iPhone Duo support in the Korean App Store and find the latest changes for individual apps.',
       },
       fixtureDescription:
         'A development preview of iPhone Duo app support. The apps and support labels shown are fictional examples.',

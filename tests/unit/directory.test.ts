@@ -71,7 +71,9 @@ describe('directory URL contract', () => {
       { ...fixtureApps[4], core: true, publication: 'draft' as const },
     ];
     const all = selectApps(apps, defaultQuery, 'ko');
-    expect(all.apps.slice(0, 2).map((app) => app.slug)).toEqual([apps[0].slug, apps[1].slug]);
+    expect(all.apps.slice(0, 2).map((app) => app.slug)).toEqual([apps[1].slug, apps[0].slug]);
+    expect(all.categoryStats.reduce((sum, item) => sum + item.total, 0)).toBe(4);
+    expect(all.categoryStats.reduce((sum, item) => sum + item.supported, 0)).toBe(2);
     expect(all.total).toBe(4);
     expect(all.stats).toEqual({
       total: 4,
@@ -84,6 +86,7 @@ describe('directory URL contract', () => {
     const supported = selectApps(apps, { ...defaultQuery, status: 'supported' }, 'ko');
     expect(supported.total).toBe(2);
     expect(supported.stats).toEqual(all.stats);
+    expect(supported.categoryStats).toEqual(all.categoryStats);
     expect(selectApps(apps, parseQuery({ q: apps[3].names.en }), 'en').apps[0].slug).toBe(
       apps[3].slug,
     );

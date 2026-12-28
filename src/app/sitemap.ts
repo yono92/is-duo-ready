@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { indexingAllowed, languageAlternates, siteOrigin } from '@/lib/data/seo';
 import { database } from '@/lib/db/server';
 import { supportReports } from '@/lib/directory/reports';
+import { readings } from '@/messages/readings';
 export const dynamic = 'force-dynamic';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!indexingAllowed(process.env)) return [];
@@ -22,6 +23,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       '/updates',
       '/methodology',
       '/about',
+      '/guide',
+      ...readings.map((item) => `/guide/${item.slug}`),
       '/reports',
       ...supportReports.map((report) => `/reports/${report.date}`),
     ].map((path) => ({

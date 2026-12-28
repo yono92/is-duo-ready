@@ -16,7 +16,7 @@
   },
   "Home": {
     "title": "Are your apps\nready for Duo?",
-    "description": "Find familiar apps and check Duo support with official sources.",
+    "description": "Will your draft survive a fold? See which layouts and features each developer confirms.",
     "pauseApps": "Pause app icon motion",
     "resumeApps": "Resume app icon motion",
     "methodology": "How we check support",
@@ -24,6 +24,29 @@
     "region": "South Korea App Store",
     "fixture": "Sample data",
     "fixtureDescription": "These fictional apps are for previewing the site. Their support status is an example."
+  },
+  "Reading": {
+    "selection": "In-depth guides by task",
+    "withoutScripts": "Read the Duo support analysis and comparisons below. Enable JavaScript to search the app directory and use favorites.",
+    "report": "Evidence in the report",
+    "current": "Current support",
+    "all": "All practical guides",
+    "jump": "Jump to an app",
+    "readCase": "{topic} comparison and checklist",
+    "byline": "Is Duo Ready? editorial guide · We compared Korean store and developer sources with AI assistance. The checklist suggests what to try yourself. We did not test these apps on a device.",
+    "check": "Try this on your Duo",
+    "local": "Check the steps as you go. Your checks stay on this page and are never submitted.",
+    "progress": "{count} of {total} checked",
+    "reset": "Clear checks",
+    "issue": "Data report",
+    "feature": "How many of Korea’s top 100 free apps confirm Duo support?",
+    "finding": "9 apps.",
+    "context": "The other 91 lack support information. See how the paid chart compares.",
+    "art": "Confirmed free apps ranked 2, 4, 17, 31, 38, 44, 45, 65 and 90 in Korea.",
+    "more": "Read analysis",
+    "travel": "Do booking details survive a fold?",
+    "writing": "Can you edit and preview at once?",
+    "playback": "Can you browse while playing?"
   },
   "Footer": {
     "copyright": "© 2026 Is Duo Ready?",
@@ -44,6 +67,7 @@
     "status": "Support status",
     "allStatuses": "All",
     "unknownDescription": "We haven’t confirmed official Duo support information yet. The app may already support Duo.",
+    "storeVersion": "Korean App Store version {version}",
     "sort": "Sort by",
     "topFree": "Top free",
     "topPaid": "Top paid",
@@ -82,7 +106,77 @@
     "realEmptyDescription": "Change your search or filters. If an app is missing, you can suggest adding it.",
     "familiar": "Familiar apps first",
     "familiarDescription": "Editorial picks for Korea and top free chart apps appear first.",
-    "familiarUnavailable": "Editorial picks for Korea appear first."
+    "familiarUnavailable": "Editorial picks for Korea appear first.",
+    "discoveryDescription": "Korean editorial picks and top free apps appear first. Within each group, confirmed support comes first, followed by partial, planned and unconfirmed.",
+    "discoveryUnavailable": "Korean editorial picks appear first. Each group lists confirmed, partial, planned and unconfirmed support in that order."
+  },
+  "CategoryComparison": {
+    "title": "Confirmed support by category",
+    "sampleTitle": "Confirmed support by sample category",
+    "concentration": "The top five categories account for {leading, number} of {confirmed, number} apps with confirmed support.",
+    "aboveAverage": "{count} of {total} categories exceed the overall confirmed share of {rate}.",
+    "description": "Each share uses all listed apps in that category. One app can shift the percentage sharply in smaller categories.",
+    "sort": "Sort categories",
+    "count": "Most confirmed",
+    "rate": "Highest share",
+    "category": "Category",
+    "fraction": "Confirmed / total",
+    "share": "Share",
+    "browse": "See confirmed apps",
+    "more": "View all {count} categories",
+    "less": "Show top 5"
+  },
+  "VersionArchive": {
+    "title": "Version history checked for {name}",
+    "examined": "Korean App Store · collected {date}",
+    "range": "Versions {first} to {last} · {count} release notes",
+    "dates": "Of the updates from {start} to {end}, {count} named this device.",
+    "prompt": "Enter your installed version to see if it was among the releases we checked.",
+    "empty": "The listing showed no version history at the time, so we could not compare individual releases.",
+    "foundNamed": "The notes for {version}, released {date}, name the device. Check the source for the specific changes.",
+    "found": "We checked {version}, released {date}. The notes did not name the device.",
+    "missing": "We did not collect this version. Check the Korean store for subsequent releases.",
+    "open": "View all {count} release notes checked",
+    "version": "Version",
+    "release": "Released",
+    "wording": "Named",
+    "yes": "Yes",
+    "no": "No",
+    "method": "We looked for the names “iPhone Duo” and “아이폰 듀오” in release notes. A bug fix may name the device, and a separate announcement may confirm support. We never infer support from this check alone."
+  },
+  "AppScope": {
+    "title": "Compare your app version",
+    "prompt": "Enter the version from Settings or About in the app. The comparison runs on this page only.",
+    "label": "Installed version",
+    "match": "Your version matches {version} in the source. Read the original note below for the features and conditions it covers.",
+    "different": "Your version differs from the versions in the sources. Check its release notes for the features you need.",
+    "versions": "Versions in the sources",
+    "source": "Go to the original note",
+    "partial": "The announcement leaves the scope unclear. Open a screen you use often and check the menu and any text you entered before and after folding.",
+    "planned": "The developer announced plans for support. Check the Korean App Store version history for a release announcement before relying on the feature.",
+    "case": "A use case from the {date} report",
+    "compare": "Compare similar use cases",
+    "evidenceVersion": "App version in this source · {version}"
+  },
+  "Favorites": {
+    "title": "Favorites",
+    "saved": "Favorites ({count})",
+    "changed": "Favorites · {count} changed",
+    "save": "Add to favorites",
+    "remove": "Remove from favorites",
+    "removeApp": "Remove {name} from favorites",
+    "hint": "Saved in this browser. Return to the home page to see changes since you last checked.",
+    "empty": "Add an app to favorites from its detail page.",
+    "close": "Close favorites",
+    "loading": "Checking current support status…",
+    "error": "Could not check for changes. Showing saved statuses.",
+    "offline": "No longer in the public directory.",
+    "storageError": "Browser storage is unavailable. Check your site data settings.",
+    "retry": "Check again",
+    "acknowledge": "Mark as seen",
+    "change": "{before} → {after}",
+    "previous": "Saved status · {status}",
+    "sample": "These are local sample apps only."
   },
   "DirectoryStats": {
     "shareOfTotal": "Share of all listed apps",
@@ -135,7 +229,7 @@
   "Detail": {
     "evidenceTitle": "Support sources",
     "evidenceEmpty": "No actual support sources are provided for this fictional app.",
-    "version": "Version with confirmed support",
+    "version": "App version cited by the source",
     "notAvailable": "Not available",
     "review": "Information updated",
     "notReviewed": "Not yet reviewed",
@@ -145,6 +239,9 @@
     "versionUndisclosed": "Version unknown",
     "currentVersion": "App Store version",
     "investigation": "Available information",
+    "importScope": "When we listed the app, we found no confirmation in the Korean App Store release notes we read. The badge and older developer announcements still needed checking at that point.",
+    "checkTitle": "What to try on your device",
+    "shareCheck": "Share what happened on your device",
     "features": "Confirmed features",
     "featureEvidence": "View source",
     "realEvidenceEmpty": "No official sources have been verified yet.",
@@ -569,8 +666,8 @@
       "body": "You can browse apps and official sources without signing up. Search terms, filters, sorting and page numbers are included in URLs. To deliver and secure the site, the hosting provider may process technical information such as IP addresses, requested URLs, access times, browser information and error logs. Do not enter personal information in search fields or URLs."
     },
     "preferences": {
-      "title": "Language and appearance",
-      "body": "The DUO_LOCALE cookie remembers your language for up to one year. Your theme is stored in the browser under duo-ready-theme until you delete it. These settings remember your language and appearance preferences. You can reset them by deleting cookies or site data in your browser."
+      "title": "Language, appearance and favorites",
+      "body": "The DUO_LOCALE cookie remembers your language for up to one year. Your theme (duo-ready-theme) and favorites (app ID, name and last acknowledged support status) stay in this browser’s local storage. The home page downloads public app statuses and compares them locally. You can remove individual favorites or clear cookies and site data to reset your preferences."
     },
     "submissions": {
       "title": "App and information submissions",
@@ -607,14 +704,14 @@
   "Research": {
     "title": "Research history",
     "intro": "These records describe only the sources we checked. An app may support Duo even when no explicit statement was found.",
-    "empty": "No research history has been published for this app yet. Share a source or your experience.",
+    "empty": "There are no additional published research notes by source.",
     "sourceKinds": {
       "app_store": "App Store description and updates",
       "developer": "Official developer sources",
       "badge": "Official badge"
     },
     "outcomes": {
-      "explicit_support": "Support statement found · awaiting assessment",
+      "explicit_support": "Support statement found at the time of this check",
       "limited_statement": "Duo improvement mentioned · scope unclear",
       "no_explicit_statement": "No explicit support statement found in this source",
       "access_failed": "Could not read this source"
@@ -688,7 +785,7 @@
       },
       "updates": {
         "title": "How often is it updated?",
-        "body": "Each time we recheck the sources, we publish an update report with newly confirmed apps and other changes. Per-app status changes are listed under Recent changes."
+        "body": "We update individual listings after reviewing official sources. Recent changes shows when we added or updated each app. We publish selected reports to explain the evidence and decisions behind a particular update."
       },
       "contact": {
         "title": "Corrections and contact",
@@ -698,13 +795,34 @@
     "links": {
       "methodology": "Read the support criteria",
       "reports": "See update reports",
+      "updates": "See recent changes",
       "submit": "Submit information",
       "github": "GitHub contact page"
     }
   },
+  "Guide": {
+    "link": "Compare apps by task",
+    "title": "What changes when you unfold Duo?",
+    "intro": "Two apps with confirmed support can use the extra space very differently. One expands a single view, while another keeps tools beside your work. Pick a task and compare the announcements.",
+    "scope": "Based on Korean App Store material quoted in our November 20 and 23, 2026 reports. The suggested checks are questions for you to try on a device.",
+    "topics": "Choose a task",
+    "source": "See the excerpt in the {date} report",
+    "takeaway": "What to look for",
+    "more": "Checking another app?",
+    "next": "Find the app in the confirmed list and compare the version in the source with your installed version. If the behavior differs, you can share your experience from that app’s page.",
+    "browse": "Find confirmed apps",
+    "methodology": "How to read support labels"
+  },
   "Reports": {
+    "contents": "Find a topic",
+    "backToContents": "Back to contents",
+    "proportion": "{count} of {total} confirmed",
+    "chartSource": "As of {date} · Apple chart",
+    "rank": "#{rank}",
     "title": "Update reports",
-    "description": "Each time we recheck South Korea App Store sources, we summarize newly confirmed apps, their evidence and what we checked.",
+    "description": "Selected analyses of Duo support in the Korean App Store. Each report reflects the figures and source wording available at the time.",
+    "archive": "Analysis by date",
+    "changes": "See recent changes by app",
     "read": "Read report",
     "back": "All update reports",
     "stats": {
@@ -734,15 +852,15 @@
     "method": "Confirmed support means official wording was compared directly with the help of AI tools. It is not a device test or a badge observation, and the evidence version is not necessarily the first supported version."
   },
   "SourceScan": {
-    "title": "Latest check",
+    "title": "Earlier App Store findings",
     "checked": "On {date} we checked the South Korea App Store description and {count, number} recent version notes.",
     "checkedNoVersions": "On {date} we checked the South Korea App Store description. No version history was published.",
     "outcomes": {
-      "evidence_observed": "The stored support evidence was found again in official sources during this check.",
-      "alternative_observed": "The stored wording has changed, but the current official description still describes iPhone Duo adaptation.",
-      "evidence_not_reobserved": "This check did not find the stored support wording in current sources. There was no statement of non-support either, so the existing evidence and status stay as they were.",
+      "evidence_observed": "We found the saved support statement again in the official source at the time.",
+      "alternative_observed": "The wording had changed, but the description still mentioned Duo support at the time.",
+      "evidence_not_reobserved": "We could no longer find the saved statement at that time. We kept the existing status because there was no notice that support had ended.",
       "no_mention": "The description and version notes did not mention iPhone Duo adaptation.",
-      "compatibility_only": "iPhone Duo appears in the product page’s compatible-device list. That means the app installs and runs; it does not say the app adapts to the Duo’s displays.",
+      "compatibility_only": "iPhone Duo appeared only on the list of compatible devices. The list did not describe how the interface adapted to Duo.",
       "generic_foldable": "Foldable devices are mentioned, but iPhone Duo is not named, so this is not classified as support.",
       "bug_fix_only": "The notes only mention fixing a problem on iPhone Duo. They do not describe the scope of support, so this is not classified as support.",
       "unspecified_improvement": "iPhone Duo improvements are mentioned, but not what changed, so this is not classified as confirmed support.",
@@ -750,8 +868,8 @@
     },
     "excerpt": "Original excerpt",
     "excerptVersion": "Version {version}",
-    "note": "This record shows what we checked; it does not change the support status.",
-    "noteUnconfirmed": "An app may support Duo even without a mention."
+    "note": "This record covers only the sources checked on that date. It does not cover every version or device testing.",
+    "newerReview": "We updated this listing after the check shown here. See the summary and update date at the top for the current support status."
   },
   "Alternatives": {
     "title": "Apps with confirmed support in this category",

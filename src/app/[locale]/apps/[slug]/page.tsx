@@ -5,7 +5,20 @@ import { getTranslations, getFormatter } from 'next-intl/server';
 import { ArrowLeft } from 'lucide-react';
 import { Link } from '@/components/ui/link';
 import { getPublishedApp, getPublicHistory } from '@/lib/data/directory';
-import { appContent } from '@/lib/directory/content';
+import {
+  appContent,
+  hasGenericSummary,
+  publicInvestigation,
+  readerCheck,
+  storeId,
+} from '@/lib/directory/content';
+import { scenes } from '@/messages/guide';
+import { issueDate, readingForApp } from '@/messages/readings';
+import { citedVersions } from '@/lib/directory/versions';
+import { VersionCheck } from '@/components/directory/version-check';
+import { versionIndexFor } from '@/lib/directory/version-index';
+import { FavoriteButton } from '@/components/directory/favorites';
+import { publicSupportStatus } from '@/lib/directory/types';
 import { parseQuery, queryString, type RawQuery } from '@/lib/directory/query';
 import type { Locale } from '@/lib/directory/types';
 import { FixtureNotice } from '@/components/fixture-notice';
@@ -53,21 +66,38 @@ export default async function AppDetail({
     getFormatter(),
   ]);
   const content = appContent(app, locale);
+  const scope = await getTranslations('AppScope');
+  const guide = await getTranslations('Guide');
+  const id = app.fictional ? app.slug : storeId(app);
+  const reading = app.fictional ? undefined : readingForApp(id);
+  const caseNote = reading?.cases.find((item) => item.id === id);
+  const articleText = await getTranslations('Reading');
+  const scene =
+    !app.fictional && app.status === 'supported' && app.evidence.length
+      ? scenes.find((item) => item.examples.some((example) => example.appStoreId === id))
+      : undefined;
+  const example = scene?.examples.find((item) => item.appStoreId === id);
+  const versions = app.fictional ? [] : citedVersions(app);
+  const archive = app.fictional ? null : versionIndexFor(id);
+  const check = readerCheck(app, locale, content.summary);
+  const investigation = app.fictional ? null : publicInvestigation(app, locale);
   const history = !app.fictional && result.id ? await getPublicHistory(1, result.id) : null;
   const date = (value: string) =>
     format.dateTime(new Date(value), { year: 'numeric', month: 'short', day: 'numeric' });
   return (
-    <main id="main" className="site-width py-10">
+    <main id="main" className="site-width pt-4 pb-10 sm:pt-8">
       <AutoAds hasRealContent={!app.fictional} pagePath={`/${locale}/apps/${app.slug}`} />
       <Link
         href={`/${qs ? `?${qs}` : ''}`}
-        className="mb-7 inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground"
+        className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground"
       >
-        <ArrowLeft size={16} />
-        {d('back')}
+        <span className="inline-flex items-center gap-2">
+          <ArrowLeft size={16} aria-hidden="true" />
+          {d('back')}
+        </span>
       </Link>
       {app.fictional && <FixtureNotice />}
-      <article className="mx-auto mt-12 max-w-3xl">
+      <article className="mx-auto mt-4 max-w-3xl [overflow-wrap:anywhere]">
         <div className="flex items-center gap-4">
           <AppIcon name={app.icon} src={!app.fictional ? app.iconUrl : null} />
           <div>
@@ -75,9 +105,45 @@ export default async function AppDetail({
             <p className="mt-1 text-muted-foreground">{app.developer}</p>
           </div>
         </div>
-        <div className="mt-6">
+        <div className="mt-6 mb-4 flex flex-wrap items-center justify-between gap-3">
           <StatusBadge status={app.status} fictional={app.fictional} />
+          {id && (
+            <FavoriteButton
+              fictional={app.fictional}
+              item={{ id, names: app.names, status: publicSupportStatus(app.status) }}
+            />
+          )}
         </div>
+        <h2 className="mt-5 text-lg font-semibold">{t('summary')}</h2>
+        <p
+          lang={content.original ? app.originalLocale : locale}
+          className="mt-3 whitespace-pre-wrap leading-relaxed text-muted-foreground"
+        >
+          {content.summary ?? d('noSummary')}
+        </p>
+        {content.original && <p className="mt-2 text-sm text-muted-foreground">{d('original')}</p>}
+        {!app.fictional &&
+          app.evidence.length > 0 &&
+          (app.status === 'partial' || app.status === 'planned') && (
+            <p className="mt-4 border-l-2 pl-4 leading-relaxed">{scope(app.status)}</p>
+          )}
+        {check && (
+          <section className="mt-6" aria-labelledby="reader-check">
+            <Card padding={5}>
+              <h2 id="reader-check" className="text-sm font-medium text-muted-foreground">
+                {t('checkTitle')}
+              </h2>
+              <p className="mt-2 text-lg font-semibold">{check.question}</p>
+              <p className="mt-3 leading-relaxed">{check.steps}</p>
+              <Link
+                href={`/submit?app=${encodeURIComponent(app.slug)}&kind=usage`}
+                className="mt-3 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4"
+              >
+                {t('shareCheck')}
+              </Link>
+            </Card>
+          </section>
+        )}
         {!app.fictional &&
           (app.iconUrl ? (
             <div className="-ml-2.5 mt-4">
@@ -93,8 +159,8 @@ export default async function AppDetail({
               {t('openStore')}
             </Link>
           ))}
-        <Card padding={5}>
-          <dl className="my-8 grid gap-6 sm:grid-cols-2">
+        <Card padding={5} className="mt-3">
+          <dl className="grid grid-cols-2 gap-x-3 gap-y-5 break-keep sm:gap-6">
             {[
               [t('region'), h('region')],
               [
@@ -115,20 +181,60 @@ export default async function AppDetail({
             ))}
           </dl>
         </Card>
-        <h2 className="text-lg font-semibold">{t('summary')}</h2>
-        <p
-          lang={content.original ? app.originalLocale : locale}
-          className="mt-3 whitespace-pre-wrap leading-relaxed text-muted-foreground"
-        >
-          {content.summary ?? d('noSummary')}
-        </p>
-        {content.original && <p className="mt-2 text-sm text-muted-foreground">{d('original')}</p>}
-        {!app.fictional && app.investigationReason && (
+        {reading && caseNote && (
+          <section className="mt-6">
+            <Card padding={5}>
+              <p className="text-sm text-muted-foreground">
+                {scope('case', { date: date(issueDate) })}
+              </p>
+              <h2 className="mt-2 text-lg font-semibold">{caseNote.headline[locale]}</h2>
+              <p className="mt-3 leading-relaxed">{caseNote.limit[locale]}</p>
+              <Link className="hero-link mt-2" href={`/guide/${reading.slug}#case-${id}`}>
+                {articleText('readCase', { topic: reading.short[locale] })}
+              </Link>
+            </Card>
+          </section>
+        )}
+        {scene && example && (
+          <section className="mt-6" aria-labelledby="app-case">
+            <Card padding={5}>
+              <p className="text-sm text-muted-foreground">
+                {scope('case', { date: date(example.date) })}
+              </p>
+              <h2 id="app-case" className="mt-2 text-lg font-semibold">
+                {scene.question[locale]}
+              </h2>
+              <p className="mt-3 leading-relaxed">{example.reading[locale]}</p>
+              <div className="mt-3 flex flex-wrap gap-x-6">
+                <Link
+                  className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4"
+                  href={`/guide#${scene.id}`}
+                >
+                  {scope('compare')}
+                </Link>
+                <Link
+                  className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4"
+                  href={`/reports/${example.date}#app-${example.appStoreId}`}
+                >
+                  {guide('source', { date: date(example.date) })}
+                </Link>
+              </div>
+            </Card>
+          </section>
+        )}
+        {!app.fictional && (versions.length > 0 || archive) && (
+          <VersionCheck
+            key={app.slug}
+            archive={archive}
+            name={app.names[locale]}
+            versions={versions}
+            sources={app.evidence.map((item) => ({ id: item.id, version: item.supportVersion }))}
+          />
+        )}
+        {investigation && (
           <section className="mt-8 border-t pt-8">
             <h2 className="text-lg font-semibold">{t('investigation')}</h2>
-            <p className="mt-3 whitespace-pre-wrap text-muted-foreground">
-              {app.investigationReason}
-            </p>
+            <p className="mt-3 whitespace-pre-wrap text-muted-foreground">{investigation}</p>
           </section>
         )}
         {!app.fictional && app.features.length > 0 && (
@@ -149,36 +255,49 @@ export default async function AppDetail({
             </ul>
           </section>
         )}
-        <section className="mt-8 border-t pt-8">
-          <h2 className="text-lg font-semibold">{t('evidenceTitle')}</h2>
-          {app.evidence.length === 0 ? (
-            <p className="mt-3 text-muted-foreground">
-              {t(app.fictional ? 'evidenceEmpty' : 'realEvidenceEmpty')}
-            </p>
-          ) : (
-            <ul className="mt-5 space-y-5">
-              {app.evidence.map((source) => (
-                <li key={source.id} id={`evidence-${source.id}`}>
-                  <Card padding={5} className=" ">
-                    <Link
-                      className="font-medium text-primary underline underline-offset-4"
-                      href={source.url}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      {source.title}
-                    </Link>
-                    <blockquote className="mt-4 whitespace-pre-wrap border-l-2 pl-4 text-sm leading-relaxed">
-                      {source.quote}
-                    </blockquote>
-                    <p className="mt-3 text-xs text-muted-foreground">{t('originalQuote')}</p>
-                  </Card>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-        {!app.fictional && <SourceScan storeUrl={app.storeUrl} locale={locale} />}
+        {(app.evidence.length > 0 ||
+          !content.summary ||
+          !hasGenericSummary(app, content.summary)) && (
+          <section className="mt-8 border-t pt-8">
+            <h2 className="scroll-mt-32 text-lg font-semibold" id="sources">
+              {t('evidenceTitle')}
+            </h2>
+            {app.evidence.length === 0 ? (
+              <p className="mt-3 text-muted-foreground">
+                {t(app.fictional ? 'evidenceEmpty' : 'realEvidenceEmpty')}
+              </p>
+            ) : (
+              <ul className="mt-5 space-y-5">
+                {app.evidence.map((source) => (
+                  <li key={source.id} id={`evidence-${source.id}`} className="scroll-mt-32">
+                    <Card padding={5} className=" ">
+                      <Link
+                        className="font-medium text-primary underline underline-offset-4"
+                        href={source.url}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        {source.title}
+                      </Link>
+                      {source.supportVersion && (
+                        <p className="mt-2 text-sm text-muted-foreground">
+                          {scope('evidenceVersion', { version: source.supportVersion })}
+                        </p>
+                      )}
+                      <blockquote className="mt-4 whitespace-pre-wrap border-l-2 pl-4 text-sm leading-relaxed">
+                        {source.quote}
+                      </blockquote>
+                      <p className="mt-3 text-xs text-muted-foreground">{t('originalQuote')}</p>
+                    </Card>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+        {!app.fictional && (
+          <SourceScan storeUrl={app.storeUrl} locale={locale} reviewedAt={app.reviewedAt} />
+        )}
         {!app.fictional && (
           <ResearchHistory storeUrl={app.storeUrl} slug={app.slug} locale={locale} />
         )}

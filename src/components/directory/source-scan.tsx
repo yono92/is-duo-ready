@@ -2,8 +2,16 @@ import { getTranslations } from 'next-intl/server';
 import { scanForApp } from '@/lib/directory/source-scans';
 import type { Locale } from '@/lib/directory/types';
 
-// Latest automated-plus-reviewed check of official KR sources. Display only.
-export async function SourceScan({ storeUrl, locale }: { storeUrl: string; locale: Locale }) {
+// The archived scan and the published review have independent timestamps.
+export async function SourceScan({
+  storeUrl,
+  locale,
+  reviewedAt,
+}: {
+  storeUrl: string;
+  locale: Locale;
+  reviewedAt: string | null;
+}) {
   const scan = scanForApp(storeUrl);
   if (!scan) return null;
   const t = await getTranslations('SourceScan');
@@ -42,10 +50,9 @@ export async function SourceScan({ storeUrl, locale }: { storeUrl: string; local
         </figure>
       )}
       <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-        {t('note')}
-        {scan.outcome.startsWith('evidence') || scan.outcome === 'alternative_observed'
-          ? ''
-          : ` ${t('noteUnconfirmed')}`}
+        {reviewedAt && Date.parse(reviewedAt) > Date.parse(scan.checkedAt)
+          ? t('newerReview')
+          : t('note')}
       </p>
     </section>
   );

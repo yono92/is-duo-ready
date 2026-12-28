@@ -1,4 +1,27 @@
-import { statuses, type DirectoryApp, type DirectoryStats } from './types';
+import {
+  categories,
+  statuses,
+  type CategoryStats,
+  type DirectoryApp,
+  type DirectoryStats,
+} from './types';
+
+export function categoryBreakdown(apps: DirectoryApp[]): CategoryStats[] {
+  return categories.flatMap((category) => {
+    const members = apps.filter(
+      (app) => app.publication === 'published' && app.country === 'KR' && app.category === category,
+    );
+    return members.length
+      ? [
+          {
+            category,
+            total: members.length,
+            supported: members.filter((app) => app.status === 'supported').length,
+          },
+        ]
+      : [];
+  });
+}
 
 export function publicDirectoryStats(stats: DirectoryStats) {
   assertDirectoryStats(stats);

@@ -15,6 +15,9 @@ import { DirectoryNavigation } from '@/components/directory/navigation';
 import { AppMarquee } from '@/components/app-marquee';
 import { HomeInsights } from '@/components/home-insights';
 import { DirectoryOverview } from '@/components/directory/stats';
+import { CategoryComparison } from '@/components/directory/category-comparison';
+import { FavoritesDialog } from '@/components/directory/favorites';
+import { Spotlight, HomeReadingLinks } from '@/components/directory/spotlight';
 import { AppCard } from '@/components/directory/app-card';
 import { ButtonLink } from '@/components/ui/button';
 import { pageMetadata, websiteStructuredData } from '@/lib/data/seo';
@@ -36,12 +39,14 @@ export default async function Home({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('Home');
+  const guide = await getTranslations('Guide');
   const d = await getTranslations('Directory');
   const stats = await getTranslations('DirectoryStats');
   const n = await getTranslations('Nav');
   const assets = await getTranslations('AppAssets');
   const format = await getFormatter();
   const query = parseQuery(await searchParams);
+  const browsing = !queryString(query);
   const dataPromise = getDirectoryPage(query, locale);
   const [data, featured, history] = await Promise.all([
     dataPromise,
@@ -68,41 +73,47 @@ export default async function Home({
               <p className="hero-description">{t('description')}</p>
             </div>
             <DevicePreview />
-          </div>
-          <div className="hero-search site-width">
-            <DirectorySearch query={query} />
-            <div className="hero-search-meta">
-              <p className="directory-region">
-                <Globe2 size={14} aria-hidden="true" />
-                {t('region')}
-              </p>
-              <Link href="/methodology" className="hero-link">
-                <span className="inline-flex items-center gap-2">
-                  {t('methodology')}
-                  <ArrowRight size={14} aria-hidden="true" />
-                </span>
-              </Link>
+            <div className="hero-search">
+              <DirectorySearch query={query} />
+              <div className="hero-search-meta">
+                <p className="directory-region">
+                  <Globe2 size={14} aria-hidden="true" />
+                  {t('region')}
+                </p>
+                <Link href="/methodology" className="hero-link">
+                  <span className="inline-flex items-center gap-2">
+                    {t('methodology')}
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </span>
+                </Link>
+              </div>
             </div>
           </div>
-          {featured.kind === 'available' && (
-            <div className="site-width hero-apps">
-              {featured.fictional && <FixtureNotice />}
-              <AppMarquee
-                icons={featured.result.apps
-                  .filter((app) => app.publication === 'published')
-                  .map((app) => ({
-                    slug: app.slug,
-                    icon: app.icon,
-                    iconUrl: app.fictional ? null : app.iconUrl,
-                    name: app.names[locale],
-                    storeLinkLabel: assets('storeLink', { name: app.names[locale] }),
-                    storeUrl: app.fictional ? undefined : app.storeUrl,
-                  }))}
-                pauseLabel={t('pauseApps')}
-                resumeLabel={t('resumeApps')}
-              />
+          <div className="site-width hero-apps">
+            <div className={browsing && featured.kind === 'available' ? 'home-feature' : ''}>
+              {browsing && <Spotlight />}
+              {featured.kind === 'available' && (
+                <div className="min-w-0">
+                  {featured.fictional && <FixtureNotice />}
+                  <AppMarquee
+                    icons={featured.result.apps
+                      .filter((app) => app.publication === 'published')
+                      .map((app) => ({
+                        slug: app.slug,
+                        icon: app.icon,
+                        iconUrl: app.fictional ? null : app.iconUrl,
+                        name: app.names[locale],
+                        storeLinkLabel: assets('storeLink', { name: app.names[locale] }),
+                        storeUrl: app.fictional ? undefined : app.storeUrl,
+                      }))}
+                    pauseLabel={t('pauseApps')}
+                    resumeLabel={t('resumeApps')}
+                  />
+                </div>
+              )}
             </div>
-          )}
+            {browsing && <HomeReadingLinks />}
+          </div>
         </section>
         <section aria-labelledby="directory-heading" className="directory-section">
           <div className="site-width">
@@ -112,6 +123,15 @@ export default async function Home({
                   {n('explore')}
                 </h2>
                 <p className="directory-description">{t('directoryDescription')}</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <Link href="/guide" className="hero-link">
+                  <span className="inline-flex items-center gap-2">
+                    {guide('link')}
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </span>
+                </Link>
+                {data.kind === 'available' && <FavoritesDialog fictional={data.fictional} />}
               </div>
             </div>
             {data.kind === 'available' && result ? (
@@ -126,6 +146,12 @@ export default async function Home({
                     <div className="mb-5 space-y-3">
                       <Collapsible defaultIsOpen={false} trigger={stats('title')}>
                         <DirectoryOverview stats={result.stats} fictional={data.fictional} />
+                        {result.categoryStats.length > 0 && (
+                          <CategoryComparison
+                            rows={result.categoryStats}
+                            fictional={data.fictional}
+                          />
+                        )}
                       </Collapsible>
                       {(query.sort === 'familiar' ||
                         query.sort === 'top-free' ||
@@ -153,13 +179,19 @@ export default async function Home({
                               </Link>
                               {' · '}
                               {d(
-                                query.sort === 'familiar' ? 'familiarDescription' : 'unrankedLast',
+                                query.sort === 'familiar'
+                                  ? query.q
+                                    ? 'familiarDescription'
+                                    : 'discoveryDescription'
+                                  : 'unrankedLast',
                               )}
                             </>
                           ) : (
                             d(
                               query.sort === 'familiar'
-                                ? 'familiarUnavailable'
+                                ? query.q
+                                  ? 'familiarUnavailable'
+                                  : 'discoveryUnavailable'
                                 : 'rankingUnavailable',
                             )
                           )}

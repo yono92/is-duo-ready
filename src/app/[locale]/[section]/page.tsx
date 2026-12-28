@@ -4,11 +4,12 @@ import { getTranslations } from 'next-intl/server';
 import { ArrowLeft } from 'lucide-react';
 import { Link } from '@/components/ui/link';
 import { AutoAds } from '@/components/auto-ads';
+import { AppGuide } from '@/components/directory/app-guide';
 import { publicStatuses, type Locale } from '@/lib/directory/types';
 import { pageMetadata } from '@/lib/data/seo';
 import { dataSource } from '@/lib/data/directory';
 
-const sections = ['methodology', 'about'] as const;
+const sections = ['methodology', 'about', 'guide'] as const;
 type Section = (typeof sections)[number];
 const isSection = (value: string): value is Section => sections.includes(value as Section);
 
@@ -36,10 +37,14 @@ export default async function InfoPage({
         href="/"
         className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground"
       >
-        <ArrowLeft size={16} />
-        {d('back')}
+        <span className="inline-flex items-center gap-2">
+          <ArrowLeft size={16} aria-hidden="true" />
+          {d('back')}
+        </span>
       </Link>
-      {section === 'methodology' ? <Methodology locale={locale} /> : <About />}
+      {section === 'methodology' && <Methodology locale={locale} />}
+      {section === 'about' && <About />}
+      {section === 'guide' && <AppGuide locale={locale} />}
     </main>
   );
 }
@@ -102,6 +107,7 @@ async function About() {
         {(
           [
             ['methodology', '/methodology'],
+            ['updates', '/updates'],
             ['reports', '/reports'],
             ['submit', '/submit'],
             ['github', 'https://github.com/yono92/is-duo-ready/issues/new'],

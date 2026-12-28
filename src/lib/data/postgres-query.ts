@@ -9,7 +9,20 @@ import type {
 } from '../directory/types.ts';
 import { assertDirectoryStats } from '../directory/stats.ts';
 import { coreAppStoreIds } from '../directory/core-apps.ts';
+import { publicSupportStatus, type SupportStatus } from '../directory/types.ts';
 const PAGE_SIZE = 24;
+
+// No favorite IDs are sent by the browser. Return only public identifiers and status.
+export async function queryPublicStatuses(db: DatabaseClient) {
+  const { rows } = await db.query<{ id: string; slug: string; status: SupportStatus }>(
+    `SELECT substring(snapshot->>'storeUrl' from '/id([0-9]+)$') AS id, slug,
+       snapshot->>'status' AS status
+     FROM public.directory_entries WHERE country='KR' AND publication='published'`,
+  );
+  return rows
+    .filter((row) => row.id)
+    .map((row) => ({ ...row, status: publicSupportStatus(row.status) }));
+}
 
 // Call only inside an anonymous-role transaction. All query input is bound data;
 // ORDER BY fragments below are a closed allow-list, never interpolated user SQL.
@@ -40,16 +53,17 @@ export async function queryDirectory(
   const rankings = available
     ? `SELECT app_id,chart_kind,rank,source_url,observed_at FROM public.app_chart_rankings WHERE country='KR'`
     : `SELECT NULL::uuid AS app_id,NULL::text AS chart_kind,NULL::integer AS rank,NULL::text AS source_url,NULL::timestamptz AS observed_at WHERE false`;
+  const supportOrder = `CASE snapshot->>'status' WHEN 'supported' THEN 0 WHEN 'partial' THEN 1 WHEN 'planned' THEN 2 ELSE 3 END`;
   const sort =
     query.sort === 'familiar'
-      ? `core DESC,chart_rank ASC NULLS LAST,${nameOrder}`
+      ? `core DESC,${query.q ? '' : supportOrder + ','}chart_rank ASC NULLS LAST,${nameOrder}`
       : chartKind
         ? `CASE WHEN snapshot->>'status'='supported' THEN 0 ELSE 1 END,chart_rank ASC NULLS LAST,${nameOrder}`
         : query.sort === 'updated'
           ? `support_changed_at DESC,${nameOrder}`
           : query.sort === 'name'
             ? nameOrder
-            : `CASE snapshot->>'status' WHEN 'supported' THEN 0 WHEN 'partial' THEN 1 WHEN 'planned' THEN 2 ELSE 3 END,reviewed_at DESC,${nameOrder}`;
+            : `${supportOrder},reviewed_at DESC,${nameOrder}`;
   // Counts, filtering, page clamping and rows share one PostgreSQL statement snapshot.
   // Separate SELECTs under READ COMMITTED can otherwise disagree during publication.
   const result = await db.query<{
@@ -58,6 +72,7 @@ export async function queryDirectory(
     page: number;
     pages: number;
     stats: DirectoryStats;
+    categoryStats: DirectoryResult['categoryStats'];
     ranking: DirectoryResult['ranking'];
   }>(
     `WITH rankings AS MATERIALIZED (${rankings}), selected_rankings AS MATERIALIZED (
@@ -78,6 +93,10 @@ export async function queryDirectory(
     ), ordered AS (
       SELECT app_id,snapshot,chart_rank,core,row_number() OVER(ORDER BY ${sort}) AS position FROM scoped
       ORDER BY ${sort} LIMIT ${PAGE_SIZE} OFFSET (SELECT (page-1)*${PAGE_SIZE} FROM bounds)
+    ), category_counts AS (
+      SELECT snapshot->>'category' AS category, count(*)::int AS total,
+        count(*) FILTER(WHERE snapshot->>'status'='supported')::int AS supported
+      FROM published GROUP BY snapshot->>'category'
     ), overview AS (
       SELECT jsonb_build_object('total',count(*)::int,
         'supported',count(*) FILTER(WHERE snapshot->>'status'='supported')::int,
@@ -88,6 +107,7 @@ export async function queryDirectory(
       FROM published
     )
     SELECT bounds.*,overview.stats,
+      coalesce((SELECT jsonb_agg(category_counts ORDER BY category) FROM category_counts),'[]'::jsonb) AS "categoryStats",
       (SELECT jsonb_build_object('sourceUrl',min(source_url),'observedAt',min(observed_at))
         FROM selected_rankings HAVING count(*)>0) AS ranking,
       coalesce((SELECT jsonb_agg(snapshot || jsonb_build_object('iconUrl',
